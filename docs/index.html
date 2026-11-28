@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15171c" media="(prefers-color-scheme: dark)">
+<title>Gungun N1 – Ôn tập</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b8402e'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E8%AA%9E%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="gate" class="gate">
+  <form class="gate-card" id="gate-form" autocomplete="on">
+    <div class="gate-mark" aria-hidden="true">語</div>
+    <h1>Gungun Joutatsu N1</h1>
+    <p class="muted">Bộ ôn tập cá nhân · Chặng 1 · Chương 1–9</p>
+    <label class="field">
+      <span>Mật khẩu</span>
+      <input id="gate-pw" type="password" name="password" autocomplete="current-password" required autofocus>
+    </label>
+    <label class="check"><input id="gate-remember" type="checkbox" checked> Ghi nhớ trên thiết bị này</label>
+    <button class="btn primary wide" type="submit" id="gate-btn">Mở khoá</button>
+    <p class="gate-err" id="gate-err" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <a class="brand" href="#/home"><span class="brand-mark">語</span><span class="brand-text">Gungun <b>N1</b></span></a>
+    <nav class="tabs" id="tabs">
+      <a href="#/home" data-tab="home"><span class="lg">Tổng quan</span><span class="sm">Tổng quan</span></a>
+      <a href="#/cards" data-tab="cards"><span class="lg">Flashcard</span><span class="sm">Thẻ</span></a>
+      <a href="#/map" data-tab="map"><span class="lg">Sơ đồ tư duy</span><span class="sm">Sơ đồ</span></a>
+      <a href="#/browse" data-tab="browse"><span class="lg">Tra cứu</span><span class="sm">Tra cứu</span></a>
+    </nav>
+    <button class="icon-btn" id="theme-btn" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+  <main id="view" class="view"></main>
+</div>
+
+<div id="drawer" class="drawer" hidden>
+  <div class="drawer-backdrop" data-close></div>
+  <aside class="drawer-panel" role="dialog" aria-modal="true">
+    <button class="icon-btn drawer-close" data-close aria-label="Đóng">✕</button>
+    <div id="drawer-body"></div>
+  </aside>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

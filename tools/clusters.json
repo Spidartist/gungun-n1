@@ -1,0 +1,991 @@
+[
+ {
+  "id": "reason",
+  "name": "Nguyên nhân – Lý do",
+  "jp": "理由・原因",
+  "color": 0,
+  "desc": "Các mẫu nêu lý do/hoàn cảnh dẫn tới kết quả. Khác nhau ở: sự việc thật hay giả định, văn phong, vế sau có ý chí hay không.",
+  "members": [
+   {
+    "id": "g1.1.2",
+    "key": "Hoàn cảnh ĐẶC BIỆT đã/đang xảy ra → kết quả tất yếu, nhìn khách quan (hay gặp trong tin tức). Vế sau không mang ý chí, mệnh lệnh."
+   },
+   {
+    "id": "g2.3.3",
+    "key": "Vì là tình huống đặc biệt như vậy thì… vế sau thường là \"buộc phải / không thể không\" (〜わけにはいかない, 〜ざるを得ない)."
+   },
+   {
+    "id": "g2.3.4",
+    "key": "Giả định: \"nếu là vì X\" → người nói sẵn sàng làm. Vế sau chứa ý chí."
+   },
+   {
+    "id": "g1.1.3",
+    "key": "Chỉ là MỘT PHẦN lý do, nói nhẹ nhàng, tránh tuyệt đối hoá."
+   },
+   {
+    "id": "g1.1.5",
+    "key": "Văn viết, sắc thái cổ; thường dẫn tới kết quả tiêu cực/khó khăn."
+   },
+   {
+    "id": "g1.1.4",
+    "key": "Đặt cuối câu, trang trọng: giải thích hoàn cảnh dẫn tới việc CHÍNH MÌNH đã làm (đơn xin việc, thư từ)."
+   },
+   {
+    "id": "g1.1.6",
+    "key": "Đối ứng/phản ứng với một sự kiện, quyết định, tin tức (văn báo chí)."
+   },
+   {
+    "id": "g6.2.5",
+    "key": "Vì đã nói/làm trước mặt người khác (giữ thể diện) nên phải… / không thể…"
+   },
+   {
+    "id": "g6.2.6",
+    "key": "Nêu 1 lý do (ngầm còn lý do khác) để đưa ra quyết định, rủ rê — văn nói (〜し、〜しよう)."
+   },
+   {
+    "id": "g7.3.2",
+    "key": "Vì đâu phải là N (trẻ con, thần thánh…) nên đương nhiên… — phê phán, khuyên nhủ, văn nói."
+   }
+  ],
+  "tips": [
+   "Bộ ba dễ nhầm: <b>とあって</b> = sự thật đã xảy ra, kết quả khách quan; <b>とあっては</b> = (vì) tình huống đặc biệt → buộc phải; <b>とあれば</b> = giả định → sẵn sàng làm.",
+   "<b>ゆえ(に)</b> nối lý do → kết quả trong câu văn viết; <b>次第だ</b> đứng cuối câu để trình bày lý do việc mình làm.",
+   "<b>ことだし</b> và <b>ということもあって</b> đều là \"một phần lý do\", nhưng ことだし thường kéo theo đề nghị/quyết định, còn ということもあって kể lại kết quả."
+  ],
+  "links": [
+   "N2: 〜からこそ, 〜ばかりに, 〜だけに",
+   "N3: 〜ので / 〜から / 〜せいで / 〜おかげで"
+  ]
+ },
+ {
+  "id": "instant",
+  "name": "Vừa mới… thì ngay",
+  "jp": "直後・同時",
+  "color": 1,
+  "desc": "Hai sự việc nối tiếp gần như tức thì. Phân biệt bởi chủ thể, văn phong và tính lặp lại.",
+  "members": [
+   {
+    "id": "g2.2.2",
+    "key": "Ngay sau hành động của người khác (ngôi 3) là hành động bất ngờ. Không dùng cho bản thân; vế sau không là ý chí/mệnh lệnh."
+   },
+   {
+    "id": "g6.1.2",
+    "key": "Gần như cùng lúc, nhấn mạnh tốc độ (\"chưa kịp… đã\"); văn viết."
+   },
+   {
+    "id": "g6.1.3",
+    "key": "Văn viết: vừa A thì B. B thường là phản ứng/sự việc khách quan."
+   },
+   {
+    "id": "g9.1.1",
+    "key": "LẶP LẠI: vừa làm xong thì đã bị phá/quên ngay — sắc thái bực bội, than phiền."
+   },
+   {
+    "id": "g6.1.1",
+    "key": "Một khi đã làm A thì hậu quả (xấu) kéo dài, không vãn hồi được."
+   },
+   {
+    "id": "g6.1.4",
+    "key": "Đến lúc thực sự phải làm thì (khó khăn, lúng túng)."
+   },
+   {
+    "id": "g2.1.7",
+    "key": "Cụm cố định: 一瞬にして (trong chớp mắt), 生まれながらにして (bẩm sinh), 幸いにして (may mà)."
+   }
+  ],
+  "tips": [
+   "<b>なり / が早いか / や否や</b>: một lần cụ thể ở quá khứ, vế sau không dùng ý chí/mệnh lệnh/nhờ vả.",
+   "<b>そばから</b> dùng cho sự việc LẶP ĐI LẶP LẠI (thói quen), còn 3 mẫu trên là một lần.",
+   "<b>たが最後</b> không nhấn mạnh tốc độ mà nhấn mạnh hậu quả không thể cứu vãn."
+  ],
+  "links": [
+   "N2: 〜たとたん(に), 〜かと思うと, 〜次第 (ngay sau khi — có ý chí)"
+  ]
+ },
+ {
+  "id": "milestone",
+  "name": "Mốc bắt đầu – kết thúc",
+  "jp": "起点・終点",
+  "color": 2,
+  "desc": "Lấy một sự việc/thời điểm làm mốc. Nhóm khởi đầu và nhóm kết thúc rất hay bị đem ra so sánh trong đề.",
+  "members": [
+   {
+    "id": "g1.2.3",
+    "key": "KHỞI ĐẦU: bắt đầu từ A rồi lan rộng thành chuỗi sự kiện cùng loại (lưu diễn, triển khai…)."
+   },
+   {
+    "id": "g1.3.4",
+    "key": "KHỞI ĐẦU: nhân dịp/cơ hội A để thay đổi, bắt đầu điều mới."
+   },
+   {
+    "id": "g1.3.5",
+    "key": "KHỞI ĐẦU: kể từ khi A, trạng thái thay đổi hẳn và kéo dài (cảm xúc người nói)."
+   },
+   {
+    "id": "g1.2.5",
+    "key": "KẾT THÚC: mốc thời hạn – thông báo trang trọng (本日をもって…)."
+   },
+   {
+    "id": "g5.1.6",
+    "key": "KẾT THÚC: lấy A làm mốc cuối, từ đó dứt khoát chấm dứt (quyết tâm)."
+   },
+   {
+    "id": "g1.2.6",
+    "key": "KẾT THÚC: A là lần cuối, sau đó không còn xảy ra nữa (kể khách quan, hay tiếc nuối)."
+   },
+   {
+    "id": "g1.2.7",
+    "key": "TRƯỚC MỐC: sắp đến sự kiện quan trọng (試験を控えて)."
+   },
+   {
+    "id": "g5.1.5",
+    "key": "QUÁ TRÌNH: trải qua giai đoạn/thủ tục A rồi mới đến kết quả."
+   }
+  ],
+  "tips": [
+   "Khởi đầu: <b>を皮切りに</b> (chuỗi sự kiện lan rộng) ≠ <b>を機に</b> (cơ hội để thay đổi) ≠ <b>からというもの</b> (từ đó trạng thái đổi khác, kéo dài).",
+   "Kết thúc: <b>をもって</b> (thông báo chính thức) / <b>を限りに</b> (tự quyết dừng) / <b>を最後に</b> (lần cuối – sau đó không còn).",
+   "<b>を控えて</b> chỉ thời điểm TRƯỚC mốc, còn <b>を経て</b> là đã ĐI QUA mốc/quá trình."
+  ],
+  "links": [
+   "N2: 〜をきっかけに, 〜を契機に, 〜て以来"
+  ]
+ },
+ {
+  "id": "concession",
+  "name": "Nhượng bộ: Dù… thì cũng",
+  "jp": "逆接・仮定",
+  "color": 3,
+  "desc": "Giả định một điều kiện nhưng kết quả không đổi. Phân biệt bởi văn phong và sắc thái \"vô ích\".",
+  "members": [
+   {
+    "id": "g2.2.3",
+    "key": "Dù là N/trường hợp nào thì cũng… (văn viết, ≈ 〜でも)."
+   },
+   {
+    "id": "g2.2.7",
+    "key": "Dù có làm gì/thế nào đi nữa thì vế sau vẫn không đổi (mặc kệ, quyết tâm)."
+   },
+   {
+    "id": "g4.1.4",
+    "key": "Dù có V hay không V thì… (hai khả năng đối lập)."
+   },
+   {
+    "id": "g4.1.2",
+    "key": "Dù có làm A thì cũng vô ích / kết quả chẳng đáng là bao — vế sau phủ định, đánh giá thấp."
+   },
+   {
+    "id": "g4.1.6",
+    "key": "Giả sử là… đi nữa (văn nói của 〜としても)."
+   },
+   {
+    "id": "g4.1.7",
+    "key": "Ngay cả N cũng… / dù có… (văn nói của 〜にしても)."
+   },
+   {
+    "id": "g4.2.1",
+    "key": "Dẫu là (người/vị trí đáng lẽ khác) thì cũng… — văn viết trang trọng."
+   },
+   {
+    "id": "g4.1.3",
+    "key": "Dù chỉ 1 (đơn vị nhỏ nhất) cũng không… (一瞬たりとも)."
+   },
+   {
+    "id": "g4.1.1",
+    "key": "Có làm cũng chẳng giải quyết được gì — cụm cuối câu."
+   }
+  ],
+  "tips": [
+   "<b>たところで</b> và <b>ても始まらない</b> đều mang nghĩa vô ích: たところで nối vào vế phán đoán phía sau, ても始まらない kết thúc câu.",
+   "<b>といえども</b> (trang trọng) ≈ <b>としたって / にしたって</b> (văn nói).",
+   "<b>ようが〜ようと</b> và <b>うが〜まいが</b> nhấn mạnh mọi khả năng đều không ảnh hưởng tới vế sau."
+  ],
+  "links": [
+   "N2: 〜にしても, 〜としても, 〜たとえ〜ても"
+  ]
+ },
+ {
+  "id": "letalone",
+  "name": "So sánh – \"…thì còn được, đằng này\"",
+  "jp": "対比・許容",
+  "color": 4,
+  "desc": "So sánh một trường hợp chấp nhận được với thực tế (khó chấp nhận hơn).",
+  "members": [
+   {
+    "id": "g6.1.5",
+    "key": "A thì còn tạm chấp nhận, nhưng thực tế B thì không (B tệ hơn)."
+   },
+   {
+    "id": "g6.1.6",
+    "key": "A (trường hợp đặc biệt) thì không nói làm gì, chứ B thì phải khác."
+   },
+   {
+    "id": "g7.3.2",
+    "key": "Đâu phải là A nên (đương nhiên)… — trách móc, văn nói."
+   },
+   {
+    "id": "g2.2.4",
+    "key": "Dù không đến mức A thì ít nhất cũng B (mức tối thiểu, hay đi với せめて)."
+   },
+   {
+    "id": "g3.3.1",
+    "key": "Không đến mức phải… (đánh giá việc chưa nghiêm trọng)."
+   },
+   {
+    "id": "g5.2.7",
+    "key": "Trái ngược hẳn với A — so sánh 2 đối tượng/thời điểm, thường khen A chê B (hoặc ngược lại)."
+   }
+  ],
+  "tips": [
+   "<b>ならまだしも</b> nhấn mạnh B tệ hơn A; <b>ならいざ知らず</b> nhấn mạnh A là trường hợp ngoại lệ, còn B thì phải theo lẽ thường.",
+   "<b>ないまでも</b> chỉ mức tối thiểu kỳ vọng; <b>ほどのNではない</b> chỉ \"chưa đến mức\".",
+   "<b>にひきかえ</b> so sánh đối lập hai đối tượng (兄にひきかえ弟は…), mang cảm xúc chủ quan hơn 〜に比べて."
+  ],
+  "links": [
+   "N2: 〜ならともかく, 〜はともかく"
+  ]
+ },
+ {
+  "id": "disregard",
+  "name": "Bất chấp – Không màng",
+  "jp": "無視・無関係",
+  "color": 5,
+  "desc": "Hành động không bị chi phối bởi một yếu tố lẽ ra phải để ý. Khác nhau ở đối tượng bị bỏ qua và thái độ (khen/chê).",
+  "members": [
+   {
+    "id": "g1.2.1",
+    "key": "Mặc kệ lo lắng/phản đối/kỳ vọng của NGƯỜI XUNG QUANH (thường phê phán)."
+   },
+   {
+    "id": "g5.1.1",
+    "key": "Không màng tới điều đáng lẽ phải quan tâm: nguy hiểm, bản thân, gia đình."
+   },
+   {
+    "id": "g5.1.2",
+    "key": "Vượt lên khó khăn, nghịch cảnh — đánh giá TÍCH CỰC; không dùng cho bản thân."
+   },
+   {
+    "id": "g5.3.5",
+    "key": "Bất kể (kết quả/lý do) thế nào — văn bản, thông báo trang trọng."
+   },
+   {
+    "id": "g7.3.6",
+    "key": "Tạm gác N lại để bàn chuyện quan trọng hơn."
+   },
+   {
+    "id": "g8.1.4",
+    "key": "Thản nhiên nói/làm điều người khác ngại, không chút e dè."
+   }
+  ],
+  "tips": [
+   "<b>をよそに</b>: đối tượng là cảm xúc/ý kiến người khác; <b>を顧みず</b>: điều đáng lẽ phải quan tâm (危険・家族・健康); <b>をものともせず</b>: khó khăn, nghịch cảnh – khen ngợi.",
+   "<b>いかんにかかわらず</b> ≈ にかかわらず nhưng trang trọng hơn, đi với danh từ chỉ kết quả/nội dung (結果のいかんにかかわらず)."
+  ],
+  "links": [
+   "N2: 〜にもかかわらず, 〜もかまわず, 〜を問わず"
+  ]
+ },
+ {
+  "id": "extreme",
+  "name": "Mức độ cực điểm – Cảm xúc mạnh",
+  "jp": "極限・感情",
+  "color": 6,
+  "desc": "Diễn tả mức độ cao nhất hoặc cảm xúc không kìm nén được. Chú ý loại từ đứng trước.",
+  "members": [
+   {
+    "id": "g7.1.1",
+    "key": "N + の極み: đỉnh điểm của trạng thái (贅沢の極み, 感激の極み)."
+   },
+   {
+    "id": "g7.1.2",
+    "key": "Aな + 極まりない: cực kỳ — thường đánh giá tiêu cực (失礼極まりない)."
+   },
+   {
+    "id": "g7.1.3",
+    "key": "Cụm cố định, trang trọng/khiêm tốn (光栄の至り, 若気の至り)."
+   },
+   {
+    "id": "g7.1.4",
+    "key": "Cảm xúc của CHÍNH NGƯỜI NÓI (嬉しい限りだ, 寂しい限り)."
+   },
+   {
+    "id": "g3.1.5",
+    "key": "…hết chỗ nói — cảm xúc mạnh, hay dùng trong văn nói."
+   },
+   {
+    "id": "g6.3.3",
+    "key": "Luôn mong mỏi/ cảm thấy mãi không thôi (願ってやまない)."
+   },
+   {
+    "id": "g8.1.1",
+    "key": "Không kìm nén được cảm xúc tự trào dâng (涙・怒り・同情を禁じ得ない)."
+   },
+   {
+    "id": "g3.3.2",
+    "key": "…quá đáng rồi đấy (phê phán mức độ vượt giới hạn)."
+   },
+   {
+    "id": "g8.1.3",
+    "key": "…thì không chịu nổi (khó chịu, phiền)."
+   }
+  ],
+  "tips": [
+   "Loại từ đứng trước: <b>の極み / の至り</b> ← Danh từ; <b>極まりない</b> ← tính từ đuôi な; <b>限りだ</b> ← tính từ cảm xúc.",
+   "Chủ thể cảm xúc: <b>限りだ</b>, <b>てやまない</b> = người nói; <b>を禁じ得ない</b> = cảm xúc tự trào dâng (văn viết).",
+   "<b>にもほどがある</b> và <b>極まりない</b> đều chê, nhưng にもほどがある mang tính trách móc trực tiếp."
+  ],
+  "links": [
+   "N2: 〜てたまらない, 〜てならない, 〜ことこの上ない"
+  ]
+ },
+ {
+  "id": "addition",
+  "name": "Không chỉ… mà còn",
+  "jp": "添加・極端な例",
+  "color": 7,
+  "desc": "Thêm vào một yếu tố, hoặc đưa ra ví dụ cực đoan để nhấn mạnh phạm vi.",
+  "members": [
+   {
+    "id": "g3.2.1",
+    "key": "A đã đành, B còn quan trọng/đáng chú ý hơn — trung tính, thường tích cực."
+   },
+   {
+    "id": "g7.2.3",
+    "key": "A thì khỏi nói, đến cả B cũng (không)… — thường đi với phủ định, cảm xúc ngạc nhiên/than phiền."
+   },
+   {
+    "id": "g7.2.4",
+    "key": "Không chỉ A mà còn B (cả tích cực lẫn tiêu cực)."
+   },
+   {
+    "id": "g2.3.5",
+    "key": "A cộng hưởng với B tạo nên hiệu quả/kết quả."
+   },
+   {
+    "id": "g5.2.2",
+    "key": "Phạm vi lan tới tận chi tiết nhỏ nhất (từ… cho đến…)."
+   },
+   {
+    "id": "g5.2.3",
+    "key": "Đưa ví dụ cực đoan nhất trong nhóm (thường tiêu cực)."
+   }
+  ],
+  "tips": [
+   "<b>はおろか</b> gần như luôn đi với phủ định (〜も〜ない); <b>もさることながら</b> mang tính đánh giá, A cũng tốt nhưng B còn hơn.",
+   "<b>に至るまで</b>: phạm vi bao trùm; <b>に至っては</b>: ví dụ tệ nhất."
+  ],
+  "links": [
+   "N2: 〜どころか, 〜はもちろん, 〜上(に)"
+  ]
+ },
+ {
+  "id": "listing",
+  "name": "Liệt kê – Cặp đôi A…B",
+  "jp": "並列・例示",
+  "color": 8,
+  "desc": "Các mẫu đi theo cặp A〜B〜. Khác nhau ở mục đích: đánh giá, phàn nàn, lựa chọn hay không chắc chắn.",
+  "members": [
+   {
+    "id": "g4.3.1",
+    "key": "Cả A cả B đều… → đưa ra ĐÁNH GIÁ chung (khen/chê)."
+   },
+   {
+    "id": "g4.3.2",
+    "key": "Không biết nên nói là A hay B — tìm từ diễn tả ấn tượng."
+   },
+   {
+    "id": "g4.3.3",
+    "key": "Nào là A nào là B — liệt kê PHÀN NÀN, lời nói tiêu cực."
+   },
+   {
+    "id": "g4.3.4",
+    "key": "Hoặc A hoặc B — đề xuất LỰA CHỌN cho người nghe (không dùng cho quá khứ)."
+   },
+   {
+    "id": "g4.2.3",
+    "key": "Không rõ là A hay B (〜とも〜ともつかない)."
+   },
+   {
+    "id": "g9.2.4",
+    "key": "Lúc A lúc B — động tác đối lập lặp lại (行きつ戻りつ)."
+   },
+   {
+    "id": "g4.1.5",
+    "key": "Dù A hay B cũng đều (gợi cảm xúc) (嬉しいにつけ悲しいにつけ)."
+   },
+   {
+    "id": "g2.1.4",
+    "key": "Vừa là A vừa là B (một người/vật có 2 tư cách)."
+   },
+   {
+    "id": "g3.3.6",
+    "key": "Cứ V1 rồi lại V2 (lặp đi lặp lại)."
+   }
+  ],
+  "tips": [
+   "<b>といい〜といい</b> luôn kèm đánh giá; <b>だの〜だの</b> luôn mang ý chê/phàn nàn; <b>なり〜なり</b> là gợi ý lựa chọn.",
+   "<b>つ〜つ</b> và <b>VてはV</b> đều là lặp lại, nhưng つ〜つ thường dùng cặp động từ đối nghĩa cố định."
+  ],
+  "links": [
+   "N3: 〜とか〜とか, 〜やら〜やら, 〜たり〜たり"
+  ]
+ },
+ {
+  "id": "purpose",
+  "name": "Mục đích",
+  "jp": "目的",
+  "color": 9,
+  "desc": "Làm gì đó để đạt mục tiêu. Các mẫu N1 đều là văn viết/cứng, vế sau không dùng nhờ vả, mệnh lệnh.",
+  "members": [
+   {
+    "id": "g3.3.3",
+    "key": "Để V (văn viết). する→すべく. Vế sau không là mệnh lệnh/nhờ vả."
+   },
+   {
+    "id": "g4.3.5",
+    "key": "Để mà… với quyết tâm mạnh, sắc thái cổ. する→せんがため."
+   },
+   {
+    "id": "g5.1.3",
+    "key": "Làm N2 đồng thời kết hợp mục đích N1 (散歩を兼ねて)."
+   },
+   {
+    "id": "g9.2.5",
+    "key": "Đến mức (hy sinh điều quan trọng) để đạt mục đích — thường phê phán."
+   }
+  ],
+  "tips": [
+   "<b>べく</b> ≈ ために (văn viết); <b>んがため</b> mạnh hơn, mang tính quyết tâm.",
+   "<b>てまで</b> nhấn mạnh cái giá phải trả để đạt mục đích."
+  ],
+  "links": [
+   "N3/N2: 〜ために, 〜ように, 〜には"
+  ]
+ },
+ {
+  "id": "negation",
+  "name": "Phủ định mạnh – Không thể",
+  "jp": "強い否定・不可能",
+  "color": 10,
+  "desc": "Phủ định hoàn toàn hoặc diễn tả \"muốn cũng không được\".",
+  "members": [
+   {
+    "id": "g3.2.4",
+    "key": "Tuyệt đối không V (nhấn mạnh ý chí)."
+   },
+   {
+    "id": "g8.2.1",
+    "key": "Hoàn toàn không… — văn nói của 〜はしない, kèm cảm xúc."
+   },
+   {
+    "id": "g3.2.5",
+    "key": "Không (thèm) làm dù chỉ một chút — trách móc."
+   },
+   {
+    "id": "g1.3.2",
+    "key": "Muốn V cũng không V được (bị cản trở bởi hoàn cảnh)."
+   },
+   {
+    "id": "g8.1.2",
+    "key": "Không có cách/phương pháp nào để V."
+   },
+   {
+    "id": "g9.1.3",
+    "key": "Chưa từng có tiền lệ V (than phiền về người hay thất hứa)."
+   },
+   {
+    "id": "g3.2.3",
+    "key": "Không… (dạng cổ của 〜くない, 少なからぬ, 遠からぬ)."
+   },
+   {
+    "id": "g4.1.3",
+    "key": "Dù chỉ 1… cũng không (一円たりとも)."
+   },
+   {
+    "id": "g8.2.2",
+    "key": "V không xuể/không hết (数えればきりがない)."
+   }
+  ],
+  "tips": [
+   "<b>ようにも〜ない</b> (muốn mà không được do hoàn cảnh) ≠ <b>術がない</b> (không có phương pháp).",
+   "<b>はしない</b> (trung tính) / <b>やしない</b> (văn nói, cảm xúc) / <b>もしない</b> (không thèm, trách móc)."
+  ],
+  "links": [
+   "N2: 〜っこない, 〜わけがない, 〜ようがない"
+  ]
+ },
+ {
+  "id": "obligation",
+  "name": "Không cần – Phải – Cấm",
+  "jp": "必要・義務・禁止",
+  "color": 11,
+  "desc": "Thang nghĩa vụ: từ không cần thiết → bắt buộc → cấm đoán.",
+  "members": [
+   {
+    "id": "g3.1.6",
+    "key": "KHÔNG CẦN: may mà không phải V (tránh được việc phiền)."
+   },
+   {
+    "id": "g8.1.5",
+    "key": "KHÔNG CẦN: dù không V cũng (được/ hiểu) — văn viết."
+   },
+   {
+    "id": "g8.2.3",
+    "key": "ĐƯỢC PHÉP: dù có… cũng không sao (trang trọng, kinh doanh)."
+   },
+   {
+    "id": "g7.1.5",
+    "key": "PHẢI: dạng văn viết của なければならない (せねばならない)."
+   },
+   {
+    "id": "g6.3.5",
+    "key": "PHẢI: không làm thì không xong (áp lực xã hội/tình huống)."
+   },
+   {
+    "id": "g1.2.2",
+    "key": "BỊ BUỘC: hoàn cảnh bắt buộc phải làm điều không mong muốn."
+   },
+   {
+    "id": "g9.2.3",
+    "key": "ĐƯƠNG NHIÊN NÊN: …là phải lẽ, là đáng."
+   },
+   {
+    "id": "g7.3.5",
+    "key": "TƯ CÁCH: đã là (người ở cương vị) thì phải…"
+   },
+   {
+    "id": "g8.1.6",
+    "key": "CẤM: biển báo, quy định (立ち入るべからず)."
+   },
+   {
+    "id": "g5.3.6",
+    "key": "KHÔNG THỂ CHẤP NHẬN: hành vi không được phép với tư cách đó (教師にあるまじき)."
+   }
+  ],
+  "tips": [
+   "<b>ないで済む</b> (tránh được, nhẹ nhõm) ≠ <b>ずとも</b> (không cần cũng được, văn viết).",
+   "<b>ないではすまない</b> (áp lực tình huống) ≠ <b>を余儀なくされる</b> (bị hoàn cảnh ép) ≠ <b>ねばならない</b> (nghĩa vụ chung).",
+   "<b>べからず</b> = cấm (biển báo); <b>まじき</b> = trái với tư cách (N + にあるまじき)."
+  ],
+  "links": [
+   "N2: 〜ざるを得ない, 〜ないわけにはいかない, 〜ことはない"
+  ]
+ },
+ {
+  "id": "condition",
+  "name": "Điều kiện – Giả định",
+  "jp": "仮定・条件",
+  "color": 0,
+  "desc": "\"Nếu/ khi… thì…\" với các sắc thái: có A mới có B, nếu không có A, khi đạt tới vị trí cao…",
+  "members": [
+   {
+    "id": "g1.1.1",
+    "key": "Có A mới có B — nhấn mạnh A không thể thiếu (A + あっての + B)."
+   },
+   {
+    "id": "g6.2.1",
+    "key": "Nếu không có A thì không thể B — vế sau luôn phủ định."
+   },
+   {
+    "id": "g2.3.2",
+    "key": "Khi lên tới vị trí/giai đoạn cao (社長ともなると) thì đương nhiên khác."
+   },
+   {
+    "id": "g4.2.2",
+    "key": "Nếu tình huống trở thành như vậy thì… (phán đoán)."
+   },
+   {
+    "id": "g6.1.4",
+    "key": "Đến lúc thực sự làm thì (khó khăn, ngập ngừng)."
+   },
+   {
+    "id": "g3.3.5",
+    "key": "Nếu cứ như thế thì (hậu quả xấu)… vế sau tiêu cực."
+   },
+   {
+    "id": "g6.2.3",
+    "key": "Nếu V thì coi như hết (mọi công sức đổ sông đổ biển)."
+   },
+   {
+    "id": "g3.2.2",
+    "key": "…thì không gì bằng (lý tưởng nhất là…)."
+   },
+   {
+    "id": "g2.3.4",
+    "key": "Nếu là vì X thì sẵn sàng (giả định – ý chí)."
+   }
+  ],
+  "tips": [
+   "<b>あっての</b> (có A mới có B) ↔ <b>なくして</b> (không có A thì không B) là hai mặt của cùng một ý.",
+   "<b>ともなると</b> (khi đạt mức cao) ≠ <b>となると</b> (nếu tình huống thành như vậy) ≠ <b>いざ〜となると</b> (đến lúc thực sự)."
+  ],
+  "links": [
+   "N2: 〜としたら, 〜とすれば, 〜ない限り"
+  ]
+ },
+ {
+  "id": "regret",
+  "name": "Tiếc nuối – Ngạc nhiên – Kết cục",
+  "jp": "後悔・意外・結末",
+  "color": 1,
+  "desc": "Thái độ của người nói trước kết quả: tiếc, trách, bất ngờ, hoặc kết cục tệ.",
+  "members": [
+   {
+    "id": "g3.1.3",
+    "key": "Lẽ ra thì đã… (tiếc nuối) / hẳn là… vậy mà (trái dự đoán)."
+   },
+   {
+    "id": "g3.1.4",
+    "key": "Lẽ ra… thì đã… — TRÁCH MÓC người khác (hoặc mình)."
+   },
+   {
+    "id": "g3.1.2",
+    "key": "Không ngờ… — NGẠC NHIÊN, cảm thán."
+   },
+   {
+    "id": "g2.3.6",
+    "key": "Cứ tưởng là… hóa ra lại khác hẳn."
+   },
+   {
+    "id": "g2.2.1",
+    "key": "Rốt cuộc thì (kết cục tồi tệ) — phê phán."
+   },
+   {
+    "id": "g6.3.4",
+    "key": "Rốt cuộc đã không làm được (tiếc)."
+   },
+   {
+    "id": "g9.1.2",
+    "key": "Lỡ mất dịp để V."
+   },
+   {
+    "id": "g3.3.4",
+    "key": "Làm thì cũng được đấy, nhưng sau đó rắc rối."
+   }
+  ],
+  "tips": [
+   "<b>だろうに</b> (tiếc nuối, nhẹ) ≈ <b>ものを</b> (tiếc kèm trách móc, mạnh).",
+   "<b>始末だ</b> (kết cục xấu do quá trình) ≠ <b>ずじまい</b> (kết cục là không làm được) ≠ <b>そびれる</b> (lỡ dịp)."
+  ],
+  "links": [
+   "N2: 〜ばよかった, 〜ものの, 〜あげく"
+  ]
+ },
+ {
+  "id": "standpoint",
+  "name": "Lập trường – Tư cách – Đánh giá",
+  "jp": "立場・評価",
+  "color": 2,
+  "desc": "Nhìn sự việc từ một vị trí/tư cách nhất định, kèm khen hoặc chê.",
+  "members": [
+   {
+    "id": "g2.3.7",
+    "key": "Từ phía/ với tư cách N mà nói (trang trọng: といたしましては)."
+   },
+   {
+    "id": "g5.3.1",
+    "key": "Đứng ở lập trường NGƯỜI KHÁC mà suy đoán cảm nghĩ."
+   },
+   {
+    "id": "g7.3.5",
+    "key": "Đã là (cương vị) thì phải… — chuẩn mực."
+   },
+   {
+    "id": "g1.3.6",
+    "key": "Chỉ có ở N mới có — KHEN đặc trưng."
+   },
+   {
+    "id": "g4.2.5",
+    "key": "Nói đến N thì… — CHÊ, phàn nàn (người thân quen)."
+   },
+   {
+    "id": "g6.3.2",
+    "key": "Kẻ như/thứ như N — coi thường (hoặc khiêm tốn về mình)."
+   },
+   {
+    "id": "g2.1.6",
+    "key": "Chính vì là N nên mới làm được (đánh giá cao)."
+   },
+   {
+    "id": "g2.1.5",
+    "key": "Mang tiếng là N mà lại… (trái kỳ vọng)."
+   },
+   {
+    "id": "g5.3.2",
+    "key": "Trong hoàn cảnh/thời kỳ đặc biệt N (văn viết)."
+   }
+  ],
+  "tips": [
+   "<b>としては</b> (lập trường bản thân) ≠ <b>にしたら</b> (đặt mình vào vị trí người khác).",
+   "<b>ならではの</b> (khen) ↔ <b>ときたら</b> (chê) — đều nhấn mạnh đặc điểm của N."
+  ],
+  "links": [
+   "N2: 〜にとって, 〜からすると, 〜らしい"
+  ]
+ },
+ {
+  "id": "depend",
+  "name": "Tùy thuộc – Căn cứ",
+  "jp": "依存・根拠",
+  "color": 3,
+  "desc": "Kết quả thay đổi theo yếu tố nào đó, hoặc lấy điều gì làm căn cứ/phương tiện.",
+  "members": [
+   {
+    "id": "g5.3.4",
+    "key": "Tùy vào N (kết quả, thái độ) mà… — trang trọng."
+   },
+   {
+    "id": "g5.3.5",
+    "key": "Bất kể N thế nào (phủ định sự phụ thuộc)."
+   },
+   {
+    "id": "g1.3.1",
+    "key": "Tùy cách nhìn/cách nghĩ thì… (考えようによっては)."
+   },
+   {
+    "id": "g1.3.3",
+    "key": "Có hay không… (văn viết của かどうか)."
+   },
+   {
+    "id": "g5.1.4",
+    "key": "Dựa trên/căn cứ vào N (kết quả, ý kiến) để…"
+   },
+   {
+    "id": "g1.2.4",
+    "key": "Bằng/thông qua N (phương tiện, trang trọng)."
+   },
+   {
+    "id": "g5.3.3",
+    "key": "Liên quan/ảnh hưởng nghiêm trọng tới N (命に関わる)."
+   }
+  ],
+  "tips": [
+   "<b>いかんで</b> (tùy thuộc) ↔ <b>いかんにかかわらず</b> (không phụ thuộc).",
+   "<b>を踏まえて</b> (căn cứ để suy xét) ≠ <b>をもって</b> (phương tiện/cách thức)."
+  ],
+  "links": [
+   "N2: 〜次第で, 〜によって, 〜に基づいて"
+  ]
+ },
+ {
+  "id": "incidental",
+  "name": "Đồng thời – Tiện thể",
+  "jp": "付随・同時進行",
+  "color": 4,
+  "desc": "Làm việc chính và kèm theo việc phụ. Khác nhau ở độ trang trọng và thời gian.",
+  "members": [
+   {
+    "id": "g7.3.1",
+    "key": "Tiện thể (đi dạo, đi mua…) làm luôn — văn nói, vế trước thường là việc di chuyển."
+   },
+   {
+    "id": "g8.2.4",
+    "key": "Nhân tiện… (trang trọng, thư từ: お礼かたがた)."
+   },
+   {
+    "id": "g8.2.5",
+    "key": "Một mặt làm việc chính, bên cạnh đó làm việc khác — DÀI HẠN (nghề phụ)."
+   },
+   {
+    "id": "g5.1.3",
+    "key": "Kết hợp nhiều mục đích trong một hành động."
+   },
+   {
+    "id": "g4.2.4",
+    "key": "Làm một cách vô thức, không chủ đích (見るともなく見る)."
+   }
+  ],
+  "tips": [
+   "<b>がてら</b> (văn nói, đi lại) / <b>かたがた</b> (thư từ, trang trọng) / <b>かたわら</b> (song song lâu dài).",
+   "<b>を兼ねて</b> nhấn mạnh 1 hành động nhiều mục đích."
+  ],
+  "links": [
+   "N2: 〜ついでに, 〜ながら, 〜とともに"
+  ]
+ },
+ {
+  "id": "likeness",
+  "name": "Như thể – Toàn là",
+  "jp": "様子・充満",
+  "color": 5,
+  "desc": "Miêu tả dáng vẻ giống như, hoặc trạng thái bao phủ toàn bộ.",
+  "members": [
+   {
+    "id": "g4.3.6",
+    "key": "Như thể sắp V tới nơi (泣かんばかり)."
+   },
+   {
+    "id": "g6.3.1",
+    "key": "Giống như là (văn viết của ような/ように)."
+   },
+   {
+    "id": "g9.1.4",
+    "key": "Có vẻ/ mang hơi hướng của N (春めく, 皮肉めいた)."
+   },
+   {
+    "id": "g3.3.7",
+    "key": "Chính là, hệt như N."
+   },
+   {
+    "id": "g7.3.3",
+    "key": "Giữ nguyên trạng thái vốn có (生まれながらに, 昔ながらの)."
+   },
+   {
+    "id": "g7.2.5",
+    "key": "Toàn là (điều trừu tượng/ màu đen; いいことずくめ)."
+   },
+   {
+    "id": "g7.2.6",
+    "key": "Dính đầy chất bẩn, lỏng (汗まみれ, 泥まみれ) — tiêu cực."
+   }
+  ],
+  "tips": [
+   "<b>ずくめ</b> (toàn là sự việc/ màu sắc, có thể tích cực) ≠ <b>まみれ</b> (dính đầy bề mặt, tiêu cực).",
+   "<b>んばかり</b> (sắp xảy ra hành động) ≠ <b>めく</b> (mang không khí) ≠ <b>ごとく</b> (so sánh văn viết)."
+  ],
+  "links": [
+   "N2: 〜だらけ, 〜っぽい, 〜げ, 〜かのように"
+  ]
+ },
+ {
+  "id": "pretext",
+  "name": "Lợi dụng – Viện cớ",
+  "jp": "口実・利用",
+  "color": 6,
+  "desc": "Dùng một tình huống làm cớ để làm việc khác (thường bị phê phán).",
+  "members": [
+   {
+    "id": "g9.2.1",
+    "key": "Lợi dụng tình huống (thuận lợi cho mình) để làm điều xấu."
+   },
+   {
+    "id": "g9.2.2",
+    "key": "Viện cớ N (lý do không thật) để làm việc khác."
+   },
+   {
+    "id": "g8.2.4",
+    "key": "Nhân tiện (lý do chính đáng, trang trọng) — không phê phán."
+   }
+  ],
+  "tips": [
+   "<b>をいいことに</b>: tình huống có thật bị lợi dụng; <b>にかこつけて</b>: lý do chỉ là cái cớ."
+  ],
+  "links": [
+   "N2: 〜をいいことに ≈ 〜に乗じて"
+  ]
+ },
+ {
+  "id": "reach",
+  "name": "Đạt đến – Xứng đáng",
+  "jp": "到達・価値",
+  "color": 7,
+  "desc": "Kết quả cuối cùng đạt tới, hoặc đánh giá giá trị của việc làm.",
+  "members": [
+   {
+    "id": "g5.2.1",
+    "key": "Cuối cùng đi đến kết quả/ hành động (nghiêm trọng)."
+   },
+   {
+    "id": "g6.2.4",
+    "key": "Đã tiến bộ tới mức có thể…"
+   },
+   {
+    "id": "g2.1.3",
+    "key": "Phải đến (lần thứ/ tuổi) N mới… / mới N mà đã…"
+   },
+   {
+    "id": "g5.2.4",
+    "key": "Đáng để V (鑑賞にたえる)."
+   },
+   {
+    "id": "g5.2.5",
+    "key": "Không đáng / không nỡ V (見るにたえない)."
+   },
+   {
+    "id": "g5.2.6",
+    "key": "Đủ để/ xứng đáng (信頼に足る)."
+   },
+   {
+    "id": "g7.2.2",
+    "key": "Bõ công, không uổng công (頑張ったかいがある)."
+   }
+  ],
+  "tips": [
+   "<b>にたえる</b> ↔ <b>にたえない</b> (đáng ↔ không đáng); <b>に足る</b> nhấn mạnh 'đủ tiêu chuẩn'.",
+   "<b>に至る</b> (kết quả cuối) ≠ <b>までになる</b> (tiến bộ tới mức)."
+  ],
+  "links": [
+   "N2: 〜に値する, 〜甲斐"
+  ]
+ },
+ {
+  "id": "justonly",
+  "name": "Chỉ… thôi – Cùng lắm",
+  "jp": "限定・最低限",
+  "color": 8,
+  "desc": "Giới hạn sự việc ở mức đơn giản, hoặc chuẩn bị tinh thần cho phương án cuối.",
+  "members": [
+   {
+    "id": "g2.1.1",
+    "key": "Chỉ cần V là xong (đơn giản thôi)."
+   },
+   {
+    "id": "g2.1.2",
+    "key": "Chỉ (đơn giản) là… không hơn (không có ý gì khác)."
+   },
+   {
+    "id": "g6.2.2",
+    "key": "(Nếu…) thì cùng lắm sẽ… (quyết tâm phương án cuối)."
+   },
+   {
+    "id": "g2.3.1",
+    "key": "Cỡ chừng, chỉ tầm… (mức độ không cao)."
+   },
+   {
+    "id": "g2.2.5",
+    "key": "Tuy có A thật đấy, nhưng… (thừa nhận rồi phủ định)."
+   }
+  ],
+  "tips": [
+   "<b>だけのことだ</b> (chỉ cần/ chỉ là) ≠ <b>までだ</b> (cùng lắm thì làm vậy, quyết tâm)."
+  ],
+  "links": [
+   "N2: 〜にすぎない, 〜ばそれでいい"
+  ]
+ },
+ {
+  "id": "tendency",
+  "name": "Xu hướng – Nhận định",
+  "jp": "傾向・判断",
+  "color": 9,
+  "desc": "Nhận xét khuynh hướng, dự đoán, hoặc khẳng định mạnh của người nói.",
+  "members": [
+   {
+    "id": "g7.2.1",
+    "key": "Có xu hướng/ tật xấu… (đánh giá tiêu cực)."
+   },
+   {
+    "id": "g9.1.5",
+    "key": "Có điều gì đó cảm thấy rất… (cảm nhận sâu sắc)."
+   },
+   {
+    "id": "g3.1.1",
+    "key": "Dự kiến sẽ… (tin tức, dự báo)."
+   },
+   {
+    "id": "g2.2.6",
+    "key": "Nói là… cũng không quá lời (khẳng định mạnh)."
+   },
+   {
+    "id": "g7.3.4",
+    "key": "Nhất định V cho mà xem (quyết tâm của người nói)."
+   }
+  ],
+  "tips": [
+   "<b>きらいがある</b> luôn mang ý chê; <b>ものがある</b> là cảm nhận (thường tích cực)."
+  ],
+  "links": [
+   "N2: 〜がちだ, 〜傾向がある, 〜見通し"
+  ]
+ }
+]

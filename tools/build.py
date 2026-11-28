@@ -1,0 +1,63 @@
+"""Bundle parsed data + authored clusters, gzip and encrypt them for the static site.
+
+Usage:  python -P tools/build.py            (password read from private/password.txt)
+Output: docs/data.bin  =  b"GGN1" | salt(16) | iv(12) | AES-256-GCM(gzip(json))
+Key   : PBKDF2-HMAC-SHA256(password, salt, ITER) — mirrored in docs/app.js.
+"""
+import gzip
+import json
+import os
+import secrets
+import sys
+
+from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ITER = 210_000
+
+
+def is_kanji(c):
+    return 0x4E00 <= ord(c) <= 0x9FFF or 0x3400 <= ord(c) <= 0x4DBF
+
+
+def main():
+    data = json.load(open(os.path.join(ROOT, "private", "data.json"), encoding="utf-8"))
+    clusters = json.load(open(os.path.join(ROOT, "tools", "clusters.json"), encoding="utf-8"))
+    gids = {g["id"] for g in data["grammar"]}
+    seen = set()
+    for c in clusters:
+        for m in c["members"]:
+            if m["id"] not in gids:
+                sys.exit(f"cluster {c['id']}: unknown grammar id {m['id']}")
+            seen.add(m["id"])
+    loose = [g["id"] + " " + g["tp"] for g in data["grammar"] if g["id"] not in seen]
+    print(f"clusters: {len(clusters)}, grammar covered {len(seen)}/{len(gids)}; not in any cluster: {loose}")
+
+    # strip parser-only fields
+    for g in data["grammar"]:
+        g.pop("subs", None)
+    data["clusters"] = clusters
+    data["built"] = __import__("datetime").date.today().isoformat()
+
+    raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    gz = gzip.compress(raw, 9)
+    pw_path = os.path.join(ROOT, "private", "password.txt")
+    if not os.path.exists(pw_path):
+        words = ["sakura", "fuji", "kaze", "hoshi", "yama", "sora", "umi", "tsuki", "hana", "mori"]
+        pw = f"{secrets.choice(words)}-{secrets.choice(words)}-{secrets.randbelow(9000) + 1000}"
+        open(pw_path, "w", encoding="utf-8").write(pw)
+    pw = open(pw_path, encoding="utf-8").read().strip()
+    salt = secrets.token_bytes(16)
+    iv = secrets.token_bytes(12)
+    key = PBKDF2HMAC(algorithm=hashes.SHA256(), length=32, salt=salt, iterations=ITER).derive(pw.encode("utf-8"))
+    ct = AESGCM(key).encrypt(iv, gz, None)
+    out = os.path.join(ROOT, "docs", "data.bin")
+    with open(out, "wb") as f:
+        f.write(b"GGN1" + salt + iv + ct)
+    print(f"json {len(raw)/1024:.0f} KB -> gzip {len(gz)/1024:.0f} KB -> {out} ({os.path.getsize(out)/1024:.0f} KB)")
+
+
+if __name__ == "__main__":
+    main()
