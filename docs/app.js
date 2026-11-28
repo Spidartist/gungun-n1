@@ -650,9 +650,17 @@
     for (const n of all) { bx0 = Math.min(bx0, n.cx - n.w / 2); bx1 = Math.max(bx1, n.cx + n.w / 2); by0 = Math.min(by0, n.cy - n.h / 2); by1 = Math.max(by1, n.cy + n.h / 2); }
     const T = { x: 0, y: 0, k: 1 };
     const apply = () => g.setAttribute('transform', `translate(${T.x},${T.y}) scale(${T.k})`);
-    function fit() {
+    function fit(initial) {
       const W = stage.clientWidth, H = stage.clientHeight;
       const k = Math.min(1.25, (W - 40) / (bx1 - bx0), (H - 90) / (by1 - by0));
+      if (initial === true && W < 700 && k < 0.7) {
+        // phone: start at a readable zoom anchored on the root instead of shrinking everything
+        T.k = 0.72;
+        T.x = 12 - bx0 * T.k;
+        const th = (by1 - by0) * T.k;
+        T.y = th < H - 70 ? (H + 50) / 2 - ((by0 + by1) / 2) * T.k : 60 - by0 * T.k;
+        return apply();
+      }
       T.k = Math.max(0.12, k);
       T.x = W / 2 - ((bx0 + bx1) / 2) * T.k;
       T.y = (H + 50) / 2 - ((by0 + by1) / 2) * T.k;
@@ -694,9 +702,11 @@
     stage.addEventListener('pointerup', onUp);
     stage.addEventListener('pointercancel', onUp);
     stage.addEventListener('wheel', onWheel, { passive: false });
-    const ro = new ResizeObserver(() => fit());
+    // refit only when the width changes (mobile URL-bar show/hide changes height constantly)
+    let lastW = stage.clientWidth;
+    const ro = new ResizeObserver(() => { if (Math.abs(stage.clientWidth - lastW) > 2) { lastW = stage.clientWidth; fit(true); } });
     ro.observe(stage);
-    fit();
+    fit(true);
     return {
       fit, zoom: (f) => zoomAt(f, stage.clientWidth / 2, stage.clientHeight / 2),
       destroy() { ro.disconnect(); stage.removeEventListener('pointerdown', onDown); stage.removeEventListener('pointermove', onMove); stage.removeEventListener('pointerup', onUp); stage.removeEventListener('pointercancel', onUp); stage.removeEventListener('wheel', onWheel); },
@@ -719,6 +729,7 @@
         <section class="map-main">
           <div class="map-stage" id="stage"></div>
           <div class="map-title" id="mtitle"></div>
+          <div class="map-hint">Kéo để di chuyển · chụm 2 ngón để phóng to</div>
           <div class="map-tools">
             <button class="icon-btn" id="zin" title="Phóng to">${ICON.plus}</button>
             <button class="icon-btn" id="zout" title="Thu nhỏ">${ICON.minus}</button>

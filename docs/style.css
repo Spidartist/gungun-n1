@@ -399,3 +399,48 @@ details.box summary { cursor: pointer; font-weight: 700; font-size: 14px; }
 .fc.flipped .fc-back { animation: flipin .38s cubic-bezier(.2,.7,.2,1); }
 @keyframes flipin { from { transform: perspective(1600px) rotateY(-75deg); opacity: .15; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .fc.flipped .fc-back { animation: none; } }
+
+/* ---------- mobile pass 2 ---------- */
+.tabs .ic { display: none; }
+.map-hint { display: none; }
+#theme-btn { margin-left: auto; }
+@media (max-width: 860px) {
+  .map-stage { height: 62vh; height: 62svh; }
+  .map-hint { display: block; position: absolute; left: 0; right: 0; top: calc(62vh - 24px); top: calc(62svh - 24px); text-align: center; font-size: 11.5px; color: var(--muted); pointer-events: none; z-index: 2; }
+}
+@media (max-width: 640px) {
+  .cmp thead { display: none; }
+  .cmp, .cmp tbody, .cmp tr, .cmp td { display: block; width: 100%; }
+  .cmp tr { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; position: relative; background: var(--surface-2); }
+  .cmp td { border: 0; padding: 2px 0; }
+  .cmp td.p { white-space: normal; padding-right: 44px; font-size: 16px; }
+  .cmp td:nth-child(2) { font-weight: 600; }
+  .cmp td:last-child { position: absolute; top: 10px; right: 12px; width: auto; }
+  .map-foot { padding: 14px 16px 24px; }
+}
+@media (max-width: 560px) {
+  /* backdrop-filter would make the fixed bottom nav position relative to the top bar */
+  .topbar { padding-top: max(10px, env(safe-area-inset-top)); backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
+  .brand-text { display: inline; }
+  .tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; gap: 0; overflow: visible; justify-content: space-around;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--line);
+  }
+  .tabs a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; font-size: 11.5px; border-radius: 12px; }
+  .tabs a .ic { display: block; }
+  .tabs a.on { box-shadow: none; background: var(--accent-soft); color: var(--accent); }
+  .view { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+  .view.full { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }
+  input, select, textarea, input[type="search"], input[type="password"] { font-size: 16px; }
+  .mate { grid-template-columns: 1fr; gap: 2px; }
+  .mate .p { white-space: normal; }
+  .fc-head .w { font-size: 32px; }
+  .drawer-panel { padding: 22px 18px calc(40px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 560px) {
+  #actions { position: sticky; bottom: calc(66px + env(safe-area-inset-bottom)); z-index: 5; padding: 12px 0 8px; margin-top: 4px;
+    background: linear-gradient(to bottom, transparent, var(--bg) 22%); }
+  #actions .rate, #actions .flip-cta { margin-top: 0; }
+}
