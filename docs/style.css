@@ -390,3 +390,12 @@ details.box summary { cursor: pointer; font-weight: 700; font-size: 14px; }
   .tabs .sm { display: inline; }
   .tabs { justify-content: center; }
 }
+/* each face sizes to its own content; flip is an entry animation */
+.fc-inner { transform-style: flat; transition: none; }
+.fc.flipped .fc-inner { transform: none; }
+.fc-back { transform: none; }
+.fc:not(.flipped) .fc-back { display: none; }
+.fc.flipped .fc-front { display: none; }
+.fc.flipped .fc-back { animation: flipin .38s cubic-bezier(.2,.7,.2,1); }
+@keyframes flipin { from { transform: perspective(1600px) rotateY(-75deg); opacity: .15; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .fc.flipped .fc-back { animation: none; } }

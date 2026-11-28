@@ -461,6 +461,7 @@
     return { tag: 'LUYỆN DỊCH', front, back, say: t.ja, ref: g };
   }
 
+  const sayBtn = (say) => `<button class="btn sm ghost" data-say="${esc(plain(say))}">${ICON.sound} Nghe <kbd>S</kbd></button>`;
   function startSession(queue, onExit) {
     let done = 0, flipped = false, cur = null;
     const total0 = queue.length;
@@ -470,7 +471,7 @@
       if (e.target.matches('textarea, input')) return;
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!flipped) flip(); }
       else if (flipped && ['1', '2', '3', '4'].includes(e.key)) rate(+e.key);
-      else if (e.key === 's' || e.key === 'S') { if (cur && cur.say) speak(cur.say); }
+      else if (e.key === 's' || e.key === 'S') { if (cur && cur.say && (flipped || !queue[0].endsWith(':vj'))) speak(cur.say); }
     };
     document.addEventListener('keydown', onKey);
     cleanup = () => document.removeEventListener('keydown', onKey);
@@ -502,7 +503,7 @@
             <button class="btn primary wide flip-cta" id="flip">Lật thẻ <kbd style="background:transparent;color:inherit;border-color:currentColor">Space</kbd></button>
           </div>
           <div class="session-tools">
-            ${cur.say ? `<button class="btn sm ghost" data-say="${esc(plain(cur.say))}">${ICON.sound} Nghe <kbd>S</kbd></button>` : ''}
+            ${cur.say && !cid.endsWith(':vj') ? sayBtn(cur.say) : ''}
             <button class="btn sm ghost" data-star="${cid.split(':')[0] === 't' ? 'g:' + cur.ref.id : cid.split(':').slice(0, 2).join(':')}">${STAR.has(cid.split(':')[0] === 't' ? 'g:' + cur.ref.id : cid.split(':').slice(0, 2).join(':')) ? '★ Bỏ đánh dấu' : '☆ Đánh dấu'}</button>
           </div>
         </div>`;
@@ -518,6 +519,7 @@
       const ta = $('textarea', fc);
       if (ta && ta.value.trim()) $('.yours', fc).innerHTML = `<div class="note"><b>Bản dịch của bạn:</b> <span class="jp">${esc(ta.value)}</span></div>`;
       fc.classList.add('flipped');
+      if (cur.say && queue[0].endsWith(':vj')) $('.session-tools').insertAdjacentHTML('afterbegin', sayBtn(cur.say));
       const st = cur.st;
       $('#actions').innerHTML = `<div class="rate">
         <button class="r1" data-q="1">Quên<small>${ivlLabel(st, 1)}</small><kbd>1</kbd></button>
