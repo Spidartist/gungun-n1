@@ -158,6 +158,262 @@
     if (b) { e.stopPropagation(); speak(b.dataset.say); }
   }, true);
 
+  // ------------------------------------------------------------------ mic: hear your own voice
+  // live: mic → headphones directly; echo: record while speaking, replay after a pause (energy VAD
+  // with an adaptive noise floor). Everything stays inside the Web Audio graph on this device.
+  (() => {
+    const btn = $('#mic-btn'), panel = $('#mic-panel');
+    const cfg = Object.assign({ mode: 'echo', sens: 6, hang: 0.8, vol: 1, ns: true, dev: '' }, LS.get('mic', {}));
+    const save = () => LS.set('mic', cfg);
+    const el = (id) => $('#mic-' + id);
+    const DB_MIN = -65, DB_MAX = -5, ABS_MIN = -52, PRE = 0.4, TAIL = 0.3, MAX_REC = 30, CH = 1024;
+    const WORKLET = `class T extends AudioWorkletProcessor{constructor(){super();this.b=new Float32Array(${CH});this.n=0}
+process(i){const c=i[0]&&i[0][0];if(c){for(let k=0;k<c.length;k++){this.b[this.n++]=c[k];if(this.n===${CH}){this.port.postMessage(this.b,[this.b.buffer]);this.b=new Float32Array(${CH});this.n=0}}}return true}}
+registerProcessor('ggn1-tap',T);`;
+    let ctx = null, stream = null, src = null, tap = null, out = null, player = null, liveOn = false;
+    let state = 'off'; // off | starting | live | listen | rec | play
+    let lvl = 0, peak = 0, floor = -60, thr = -50, calib = 0, cool = 0, raf = 0, err = '', lastStatus = '';
+    let pre = [], clip = [], above = 0, since = 0, voiced = 0, recLen = 0, last = null, playLen = 0;
+    const margin = () => 22 - cfg.sens * 1.8; // dB above the noise floor needed to count as speech
+    const ttsBusy = () => 'speechSynthesis' in window && speechSynthesis.speaking;
+
+    function resetVad() { pre = []; clip = []; above = 0; since = 0; voiced = 0; recLen = 0; calib = 0.6; }
+
+    function onChunk(x) {
+      if (!ctx) return;
+      let s = 0;
+      for (let i = 0; i < x.length; i++) s += x[i] * x[i];
+      const db = 10 * Math.log10(s / x.length + 1e-12);
+      lvl = Math.max(0, Math.min(1, (db - DB_MIN) / (DB_MAX - DB_MIN)));
+      if (cfg.mode !== 'echo' || state === 'play' || state === 'off') return;
+      const dt = x.length / ctx.sampleRate;
+      if (cool > 0) { cool -= dt; return; }
+      if (calib > 0) { // learn the room noise before listening
+        floor += (db - floor) * (calib > 0.55 ? 1 : 0.25); calib -= dt;
+        thr = Math.max(floor + margin(), ABS_MIN); return;
+      }
+      if (state === 'listen') {
+        floor += (db - floor) * (db < floor ? 0.3 : 0.005); // falls fast, rises slowly
+        thr = Math.max(floor + margin(), ABS_MIN);
+        pre.push(x);
+        let n = pre.reduce((a, c) => a + c.length, 0);
+        while (pre.length > 1 && n - pre[0].length >= PRE * ctx.sampleRate) n -= pre.shift().length;
+        if (db > thr && !ttsBusy()) {
+          if (++above >= 3) { state = 'rec'; clip = pre; pre = []; recLen = n / ctx.sampleRate; voiced = above * dt; since = 0; }
+        } else above = 0;
+      } else if (state === 'rec') {
+        clip.push(x); recLen += dt;
+        if (db > thr - 4) { since = 0; voiced += dt; } else since += dt;
+        if (since >= cfg.hang || recLen >= MAX_REC) finish();
+      }
+    }
+
+    function finish() {
+      const sr = ctx.sampleRate;
+      state = 'listen'; above = 0;
+      const parts = clip; clip = [];
+      if (voiced < 0.2) return; // a click or a cough-length blip
+      const total = parts.reduce((a, c) => a + c.length, 0);
+      const n = Math.max(1, total - Math.max(0, Math.floor((since - TAIL) * sr)));
+      const buf = ctx.createBuffer(1, n, sr), d = buf.getChannelData(0);
+      let o = 0;
+      for (const c of parts) { if (o >= n) break; d.set(o + c.length <= n ? c : c.subarray(0, n - o), o); o += c.length; }
+      const f = Math.min(Math.floor(0.01 * sr), n >> 1);
+      for (let i = 0; i < f; i++) { d[i] *= i / f; d[n - 1 - i] *= i / f; }
+      last = buf;
+      play(buf);
+    }
+
+    function play(buf) {
+      if (!ctx) return;
+      stopPlayer();
+      const p = ctx.createBufferSource();
+      p.buffer = buf; p.connect(out);
+      p.onended = () => {
+        if (player !== p) return;
+        player = null;
+        if (state === 'play') { state = cfg.mode === 'live' ? 'live' : 'listen'; cool = 0.25; resetVad(); calib = 0; }
+        ui();
+      };
+      player = p; playLen = buf.duration; state = 'play';
+      p.start(); ui();
+    }
+    function stopPlayer() { const p = player; player = null; if (p) { p.onended = null; try { p.stop(); } catch { /* not started */ } } }
+
+    function route() {
+      if (!src) return;
+      const want = cfg.mode === 'live';
+      if (want && !liveOn) src.connect(out);
+      if (!want && liveOn) src.disconnect(out);
+      liveOn = want;
+    }
+
+    const why = (e) => ({
+      NotAllowedError: 'Chưa cho phép dùng micro. Bấm biểu tượng ổ khoá cạnh địa chỉ trang để cho phép.',
+      NotFoundError: 'Không tìm thấy micro nào.',
+      NotReadableError: 'Micro đang bị ứng dụng khác chiếm.',
+      SecurityError: 'Trình duyệt chặn micro trên trang này.',
+    }[e && e.name] || 'Không bật được micro' + (e && e.message ? ': ' + e.message : '.'));
+
+    async function getStream() {
+      const audio = { echoCancellation: false, noiseSuppression: cfg.ns, autoGainControl: false, channelCount: 1 };
+      if (cfg.dev) audio.deviceId = { exact: cfg.dev };
+      try { return await navigator.mediaDevices.getUserMedia({ audio }); } catch (e) {
+        if (cfg.dev && (e.name === 'OverconstrainedError' || e.name === 'NotFoundError')) { cfg.dev = ''; save(); delete audio.deviceId; return navigator.mediaDevices.getUserMedia({ audio }); }
+        throw e;
+      }
+    }
+
+    async function start() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { err = 'Trình duyệt không hỗ trợ micro (cần HTTPS).'; return ui(); }
+      err = ''; state = 'starting'; ui();
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC({ latencyHint: 'interactive' });
+        ctx.resume();
+        stream = await getStream();
+        if (!ctx) { stream.getTracks().forEach((t) => t.stop()); stream = null; return; } // stopped meanwhile
+        await ctx.resume();
+        src = ctx.createMediaStreamSource(stream);
+        out = ctx.createGain(); out.gain.value = cfg.vol; out.connect(ctx.destination);
+        const sink = ctx.createGain(); sink.gain.value = 0; sink.connect(ctx.destination); // keeps the tap pulled
+        tap = null;
+        if (ctx.audioWorklet && window.AudioWorkletNode) {
+          try {
+            const url = URL.createObjectURL(new Blob([WORKLET], { type: 'application/javascript' }));
+            try { await ctx.audioWorklet.addModule(url); } finally { URL.revokeObjectURL(url); }
+            tap = new AudioWorkletNode(ctx, 'ggn1-tap', { channelCount: 1, channelCountMode: 'explicit' });
+            tap.port.onmessage = (e) => onChunk(e.data);
+          } catch { tap = null; }
+        }
+        if (!tap) {
+          tap = ctx.createScriptProcessor(CH, 1, 1);
+          tap.onaudioprocess = (e) => onChunk(new Float32Array(e.inputBuffer.getChannelData(0)));
+        }
+        src.connect(tap); tap.connect(sink);
+        liveOn = false; route();
+        const tr = stream.getAudioTracks()[0];
+        tr.addEventListener('ended', () => { stop(); err = 'Micro vừa bị ngắt.'; ui(); });
+        state = cfg.mode === 'live' ? 'live' : 'listen'; resetVad();
+        listDevices(tr.getSettings ? tr.getSettings().deviceId : '');
+        cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+      } catch (e) { stop(); err = why(e); }
+      ui();
+    }
+
+    function stop() {
+      stopPlayer();
+      if (stream) stream.getTracks().forEach((t) => t.stop());
+      if (tap) { if (tap.port) tap.port.onmessage = null; tap.onaudioprocess = null; }
+      if (ctx) ctx.close().catch(() => {});
+      ctx = stream = src = tap = out = null; liveOn = false;
+      state = 'off'; lvl = peak = 0; resetVad();
+      cancelAnimationFrame(raf);
+      btn.style.setProperty('--lvl', 0); el('fill').style.width = '0';
+      ui();
+    }
+
+    async function listDevices(curId) {
+      try {
+        const ins = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput' && d.deviceId !== 'communications');
+        el('dev-row').hidden = ins.length < 2;
+        el('dev').innerHTML = ins.map((d, i) => `<option value="${esc(d.deviceId)}">${esc(d.label || 'Micro ' + (i + 1))}</option>`).join('');
+        el('dev').value = cfg.dev || curId || 'default';
+        if (el('dev').selectedIndex < 0) el('dev').selectedIndex = 0;
+      } catch { el('dev-row').hidden = true; }
+    }
+
+    function statusText() {
+      if (err) return err;
+      switch (state) {
+        case 'starting': return 'Đang mở micro…';
+        case 'live': {
+          const ms = ctx ? Math.round(((ctx.baseLatency || 0) + (ctx.outputLatency || 0)) * 1000) : 0;
+          return 'Đang truyền thẳng ra tai nghe' + (ms ? ` · trễ ~${ms} ms` : '');
+        }
+        case 'listen': return calib > 0 ? 'Đang đo tiếng ồn nền…' : 'Đang chờ nói… (nói xong ngừng một chút)';
+        case 'rec': return `● Đang ghi ${recLen.toFixed(1)} s`;
+        case 'play': return `▶ Đang phát lại ${playLen.toFixed(1)} s`;
+        default: return 'Mic đang tắt';
+      }
+    }
+
+    function ui() {
+      panel.dataset.mode = cfg.mode;
+      panel.dataset.state = state;
+      btn.classList.toggle('on', state !== 'off');
+      btn.dataset.state = state;
+      $$('#mic-mode button').forEach((b) => { const on = b.dataset.mode === cfg.mode; b.classList.toggle('on', on); b.setAttribute('aria-checked', String(on)); });
+      el('desc').textContent = cfg.mode === 'live'
+        ? 'Giọng được đưa thẳng ra tai nghe ngay lúc nói, giống kiểm âm. Cần tai nghe có dây để không bị vọng.'
+        : 'Nói một câu rồi ngừng. Khi nhận ra khoảng lặng, câu vừa nói được phát lại. Lúc đang phát lại thì không ghi.';
+      el('toggle').textContent = state === 'off' ? 'Bật mic' : state === 'starting' ? 'Đang mở…' : 'Tắt mic';
+      el('toggle').disabled = state === 'starting';
+      paintStatus();
+    }
+    function paintStatus() {
+      const st = statusText();
+      if (st === lastStatus) return;
+      lastStatus = st;
+      el('status').textContent = st;
+      el('status').classList.toggle('err', !!err);
+      panel.dataset.state = state;
+      btn.dataset.state = state;
+      el('replay').disabled = !last || !ctx || state === 'rec';
+    }
+
+    function tick() {
+      raf = requestAnimationFrame(tick);
+      peak = Math.max(lvl, peak - 0.015);
+      btn.style.setProperty('--lvl', peak.toFixed(3));
+      if (btn.dataset.state !== state) btn.dataset.state = state;
+      if (panel.hidden) return;
+      el('fill').style.width = (peak * 100).toFixed(1) + '%';
+      el('thr').style.left = (Math.max(0, Math.min(1, (thr - DB_MIN) / (DB_MAX - DB_MIN))) * 100).toFixed(1) + '%';
+      paintStatus();
+    }
+
+    function show(on) { panel.hidden = !on; btn.setAttribute('aria-expanded', String(on)); }
+    btn.addEventListener('click', () => show(panel.hidden));
+    el('hide').addEventListener('click', () => show(false));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden && $('#drawer').hidden) show(false); });
+    el('toggle').addEventListener('click', () => { if (state === 'off') start(); else stop(); });
+    el('replay').addEventListener('click', () => { if (last && ctx) play(last); });
+    el('mode').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-mode]');
+      if (!b || b.dataset.mode === cfg.mode) return;
+      cfg.mode = b.dataset.mode; save();
+      if (ctx) {
+        stopPlayer(); route(); resetVad();
+        state = cfg.mode === 'live' ? 'live' : 'listen';
+        if (cfg.mode === 'live') toast('Nhớ đeo tai nghe để không bị hú');
+      }
+      ui();
+    });
+    const bindRange = (id, key, fmt) => {
+      const r = el(id), o = el(id + '-o');
+      r.value = cfg[key]; o.textContent = fmt(cfg[key]);
+      r.addEventListener('input', () => {
+        cfg[key] = +r.value; o.textContent = fmt(cfg[key]); save();
+        if (key === 'vol' && out) out.gain.setTargetAtTime(cfg.vol, ctx.currentTime, 0.02);
+        if (key === 'sens') thr = Math.max(floor + margin(), ABS_MIN);
+      });
+    };
+    bindRange('sens', 'sens', (v) => String(v));
+    bindRange('hang', 'hang', (v) => v.toFixed(1) + ' s');
+    bindRange('vol', 'vol', (v) => Math.round(v * 100) + '%');
+    el('ns').checked = cfg.ns;
+    el('more').open = LS.get('micMore', false);
+    el('more').addEventListener('toggle', () => LS.set('micMore', el('more').open));
+    const restart = () => { if (state !== 'off' && state !== 'starting') { stop(); start(); } };
+    el('ns').addEventListener('change', () => { cfg.ns = el('ns').checked; save(); restart(); });
+    el('dev').addEventListener('change', () => { cfg.dev = el('dev').value; save(); restart(); });
+    if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+      navigator.mediaDevices.addEventListener('devicechange', () => { if (ctx) listDevices(cfg.dev); });
+    }
+    ui();
+  })();
+
   // ------------------------------------------------------------------ shared renderers
   const lessonRef = (x) => `<span class="ref">Chương ${x.c} · Bài ${x.l}</span>`;
   const VG = { 1: 'Nhóm 1', 2: 'Nhóm 2', 3: 'Nhóm 3' };
@@ -514,7 +770,7 @@
     const log = LS.get('daylog', {});
     const stats = { 1: 0, 2: 0, 3: 0, 4: 0 };
     const onKey = (e) => {
-      if (e.target.matches('textarea, input')) return;
+      if (e.target.matches('textarea, input, select') || e.target.closest('#mic-panel')) return;
       if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!flipped) flip(); }
       else if (flipped && ['1', '2', '3', '4'].includes(e.key)) rate(+e.key);
       else if (e.key === 's' || e.key === 'S') { if (cur && cur.say && (flipped || !queue[0].endsWith(':vj'))) speak(cur.say); }

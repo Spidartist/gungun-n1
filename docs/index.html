@@ -38,6 +38,10 @@
       <a href="#/map" data-tab="map"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l3.5 4M18 6l-3.5 4M6 18l3.5-4M18 18l-3.5-4"/></svg><span class="lg">Sơ đồ tư duy</span><span class="sm">Sơ đồ</span></a>
       <a href="#/browse" data-tab="browse"><svg class="ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="lg">Tra cứu</span><span class="sm">Tra cứu</span></a>
     </nav>
+    <button class="icon-btn" id="mic-btn" title="Nghe lại giọng mình (micro)" aria-label="Nghe lại giọng mình" aria-expanded="false" aria-controls="mic-panel">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <i class="mic-dot" aria-hidden="true"></i>
+    </button>
     <button class="icon-btn" id="theme-btn" title="Đổi giao diện sáng/tối" aria-label="Đổi giao diện sáng/tối">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
@@ -52,6 +56,37 @@
     <div id="drawer-body"></div>
   </aside>
 </div>
+<section id="mic-panel" class="mic-panel" hidden aria-label="Nghe lại giọng mình">
+  <div class="mic-head">
+    <b>Nghe lại giọng mình</b>
+    <button class="icon-btn" id="mic-hide" title="Thu nhỏ (mic vẫn chạy)" aria-label="Thu nhỏ">✕</button>
+  </div>
+  <div class="seg mic-mode" id="mic-mode" role="radiogroup" aria-label="Chế độ">
+    <button type="button" data-mode="live" role="radio">Trực tiếp</button>
+    <button type="button" data-mode="echo" role="radio">Nói xong mới phát</button>
+  </div>
+  <p class="mic-desc" id="mic-desc"></p>
+  <div class="mic-meter" aria-hidden="true"><div class="mic-fill" id="mic-fill"></div><div class="mic-thr" id="mic-thr" data-for="echo"></div></div>
+  <div class="mic-status" id="mic-status" role="status">Mic đang tắt</div>
+  <div class="mic-actions">
+    <button type="button" class="btn primary" id="mic-toggle">Bật mic</button>
+    <button type="button" class="btn" id="mic-replay" data-for="echo" disabled>↻ Phát lại câu vừa nói</button>
+  </div>
+  <details class="mic-more" id="mic-more">
+    <summary>Tuỳ chỉnh · lưu ý</summary>
+    <div class="mic-set">
+      <div class="mic-row" data-for="echo"><label for="mic-sens">Độ nhạy</label><input type="range" id="mic-sens" min="1" max="10" step="1"><output id="mic-sens-o"></output></div>
+      <div class="mic-row" data-for="echo"><label for="mic-hang">Chờ im lặng</label><input type="range" id="mic-hang" min="0.3" max="2" step="0.1"><output id="mic-hang-o"></output></div>
+      <div class="mic-row"><label for="mic-vol">Âm lượng</label><input type="range" id="mic-vol" min="0" max="3" step="0.1"><output id="mic-vol-o"></output></div>
+      <div class="mic-row" id="mic-dev-row" hidden><label for="mic-dev">Micro</label><select id="mic-dev"></select></div>
+      <label class="check mic-ns"><input type="checkbox" id="mic-ns"> Lọc tạp âm (của trình duyệt)</label>
+      <p class="mic-hint" data-for="echo">Vạch trên thanh âm lượng là ngưỡng nhận tiếng nói, tự dịch theo tiếng ồn phòng. Hay bị ghi nhầm tiếng ồn thì giảm độ nhạy; nói nhỏ mà không bắt được thì tăng lên. Hay bị cắt giữa câu thì tăng "Chờ im lặng".</p>
+      <p class="mic-hint">Tai nghe Bluetooth trễ khoảng 0,2 s nên chế độ Trực tiếp sẽ nghe như vọng; chế độ Nói xong mới phát thì không sao. Nên dùng micro của máy thay cho micro tai nghe Bluetooth, vì khi đó tai nghe chuyển sang chế độ thoại, tiếng rè và nhỏ.</p>
+      <p class="mic-hint">Âm thanh chỉ xử lý trên máy, không gửi đi đâu.</p>
+    </div>
+  </details>
+  <p class="mic-hint">Đeo tai nghe để không bị hú.</p>
+</section>
 <div id="toast" class="toast" role="status"></div>
 <script src="app.js"></script>
 </body>
