@@ -14,10 +14,16 @@ mật khẩu) và chỉ giải mã trong trình duyệt khi nhập đúng mật 
 - `tools/clusters.json` – các cụm ngữ pháp gần nghĩa + ghi chú phân biệt (tự soạn)
 - `tools/build.py` – gộp dữ liệu, nén, mã hoá → `docs/data.bin`
 
+- `tools/enrich.py` – nhóm/tự-tha động từ, cách dùng phó từ (JMdict + `tools/verb_overrides.json`, `tools/adverb_overrides.json`)
+- `tools/grammar_supp.json` – ghi chú bổ sung ngữ pháp (tự soạn); `tools/grammar_fixes.json` – sửa lỗi in / khung cấu trúc
+
 ## Cập nhật dữ liệu
 
 ```sh
 python -P tools/parse.py "<thư mục PDF chặng 1>" private/data.json
+# một lần: tải http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz vào thư mục riêng rồi
+python -I tools/jmdict_hits.py <JMdict_e.gz> private/data.json private/jmdict_hits.json
+python -P tools/enrich.py
 python -P tools/build.py          # mật khẩu lấy từ private/password.txt
 git add docs/data.bin && git commit -m "Update data" && git push
 ```
@@ -25,3 +31,5 @@ git add docs/data.bin && git commit -m "Update data" && git push
 Đổi mật khẩu: sửa `private/password.txt` rồi chạy lại `build.py`.
 
 Cần: `pip install pymupdf cryptography`.
+
+Nhóm và tự/tha động từ, cách dùng phó từ tham khảo JMdict (© EDRDG, CC BY-SA 4.0).

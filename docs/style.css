@@ -444,3 +444,24 @@ details.box summary { cursor: pointer; font-weight: 700; font-size: 14px; }
     background: linear-gradient(to bottom, transparent, var(--bg) 22%); }
   #actions .rate, #actions .flip-cta { margin-top: 0; }
 }
+
+/* word class chips (verb group / transitivity / adverb usage) */
+.wc { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--bg-2); color: var(--ink-2); border: 1px solid var(--line); }
+.wc-g { background: var(--good-soft); color: var(--good); border-color: transparent; }
+.wc-t.tu { background: color-mix(in srgb, var(--c5) 16%, var(--surface)); color: var(--c5); border-color: transparent; }
+.wc-t.tha { background: color-mix(in srgb, var(--c3) 16%, var(--surface)); color: var(--c3); border-color: transparent; }
+.wc-a { background: var(--warn-soft); color: var(--warn); border-color: transparent; font-family: var(--jp), var(--ui); }
+.wc-note { font-size: 13.5px; color: var(--ink-2); margin-top: 8px; }
+.wc-note b, .wc-rule b { color: var(--accent); font-family: var(--jp); }
+.wc-rule { font-size: 13px; color: var(--ink-2); margin-top: 6px; }
+.wc-rule summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+.row .m .wc { margin-right: 4px; vertical-align: 1px; }
+.supp { margin-top: 12px; border: 1px dashed var(--indigo); border-radius: 12px; padding: 10px 14px; background: var(--indigo-soft); }
+.supp-h { font-weight: 700; font-size: 13.5px; color: var(--indigo); }
+.supp-h span { font-weight: 500; color: var(--muted); }
+.supp ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 14.5px; }
+.supp li b { color: var(--accent); font-family: var(--jp); }
+
+.struct s, .struct-extra s, .g-notes s { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--accent); opacity: .7; }
+.struct sub, .struct-extra sub { font-size: .65em; }
+.fixnote { margin-top: 8px; font-size: 13px; color: var(--muted); }

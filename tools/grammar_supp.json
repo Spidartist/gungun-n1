@@ -1,0 +1,932 @@
+[
+ {
+  "id": "g1.1.1",
+  "add": [
+   "Hay gặp dạng kết câu <b>N1あってのことだ</b> (có được … là nhờ N1) khi cảm ơn, ghi nhận công lao.",
+   "Thành ngữ: <b>命あっての物種</b> (còn giữ được mạng sống thì mới làm được mọi việc, đừng liều mạng)."
+  ]
+ },
+ {
+  "id": "g1.1.2",
+  "add": [
+   "Cách nối: <b>V/Aい普通形</b> + <b>とあって</b>; <b>N/Aな</b> bỏ <b>だ</b> (<b>週末とあって</b>)."
+  ]
+ },
+ {
+  "id": "g1.1.3",
+  "add": [
+   "Cách nối: <b>V/Aい普通形</b>, <b>N/Aな</b> (có hoặc không có <b>だ</b>) + <b>ということもあって</b>; khi lược <b>という</b> thì Aな giữ <b>な</b> (<b>静かなこともあって</b>)."
+  ]
+ },
+ {
+  "id": "g1.1.4",
+  "add": [
+   "Cách nối: <b>V普通形</b> (thường là <b>Vた</b>, <b>Vている</b>), <b>Aい</b>, <b>Aな</b> + <b>次第だ</b>; hay gặp <b>〜という次第です</b>, <b>このような次第で</b> (vì lý do như vậy).",
+   "Cụm xin lỗi trang trọng: <b>お恥ずかしい次第です</b>, <b>誠に申し訳ない次第です</b>.",
+   "Phân biệt với <b>Vます + 次第</b> (ngay sau khi…, N2) và <b>N次第だ / N次第で</b> (tùy thuộc vào N, N2)."
+  ]
+ },
+ {
+  "id": "g1.1.5",
+  "add": [
+   "Hay gặp với danh từ hóa <b>〜さ</b>: <b>若さゆえ(の過ち)</b>, <b>貧しさゆえに</b>; <b>それゆえ(に)</b> đứng đầu câu = vì vậy, do đó."
+  ]
+ },
+ {
+  "id": "g1.1.6",
+  "add": [
+   "Văn viết, tin tức hay dùng dạng nối <b>〜を受け、</b>; bổ nghĩa danh từ: <b>〜を受けたN</b>."
+  ]
+ },
+ {
+  "id": "g1.2.2",
+  "add": [
+   "Cách nối: <b>N</b> (thường là danh từ Hán chỉ hành động: <b>中止</b>, <b>延期</b>, <b>撤退</b>, <b>入院</b>, <b>変更</b>…) hoặc <b>Vること</b> + <b>を余儀なくされる</b>.",
+   "Văn viết trang trọng, hay gặp trong tin tức; ý tương đương trong văn nói: <b>やむを得ず〜する</b>, <b>〜せざるを得ない</b>."
+  ]
+ },
+ {
+  "id": "g1.2.3",
+  "add": [
+   "Phân biệt với <b>〜をはじめ(として)</b> (N2): <b>をはじめ</b> nêu ví dụ tiêu biểu trong một nhóm, không có trình tự thời gian; <b>を皮切りに</b> nhấn mạnh A là điểm khởi đầu, sau đó các sự việc cùng loại nối tiếp nhau.",
+   "Vế sau hay có <b>次々(と)</b>, <b>続々と</b>, <b>相次いで</b>."
+  ]
+ },
+ {
+  "id": "g1.2.4",
+  "add": [
+   "Hay gặp <b>Nをもってすれば</b> (nếu dùng đến N thì… làm được) và <b>Nをもってしても</b> (dù có N cũng không…), N là năng lực, sức mạnh lớn.",
+   "Thành ngữ <b>身をもって</b> = bằng chính bản thân mình (trải nghiệm, cảm nhận trực tiếp).",
+   "Không dùng cho công cụ, phương tiện thường ngày (đi bằng xe buýt, ăn bằng đũa…), khi đó dùng <b>で</b>."
+  ]
+ },
+ {
+  "id": "g1.2.5",
+  "add": [
+   "Ngoài mốc kết thúc, cũng dùng cho thời điểm một quy định, tổ chức bắt đầu có hiệu lực (<b>〜をもって施行する</b>, <b>〜をもって発足する</b>).",
+   "Cụm hay gặp khi bế mạc lễ, cuộc họp: <b>これをもって</b>, <b>以上をもちまして〜を終わります</b>."
+  ]
+ },
+ {
+  "id": "g1.3.1",
+  "add": [
+   "Vế sau thường là biểu hiện khả năng, nhận định mềm: <b>〜こともある</b>, <b>〜かもしれない</b>, <b>〜ことができる</b>, <b>〜とも言える</b>.",
+   "Thành ngữ liên quan: <b>物は考えよう</b> (mọi chuyện tùy vào cách nghĩ)."
+  ]
+ },
+ {
+  "id": "g1.3.2",
+  "add": [
+   "Cách nối: <b>V意向形</b> + <b>にも</b> + <b>V(thể khả năng)ない</b>, thường lặp cùng một động từ (<b>帰ろうにも帰れない</b>); với する: <b>しようにもできない</b>."
+  ]
+ },
+ {
+  "id": "g1.3.4",
+  "add": [
+   "Phân biệt với <b>〜をきっかけに</b>: <b>を機に</b> trang trọng hơn và vế sau là hành động chủ động bắt đầu/thay đổi điều gì đó; không dùng cho kết quả ngoài ý muốn (× <b>事故を機に歩けなくなった</b>).",
+   "Biến thể: <b>〜を機として</b>, <b>〜を機にして</b>; cụm hay gặp <b>これを機に</b>."
+  ]
+ },
+ {
+  "id": "g1.3.5",
+  "add": [
+   "Vế trước là mốc trong quá khứ; vế sau là trạng thái kéo dài đến hiện tại, không dùng cho dự định tương lai, ý chí hay mệnh lệnh.",
+   "Hay dùng như liên từ đầu câu: <b>それからというもの、</b>…"
+  ]
+ },
+ {
+  "id": "g1.3.6",
+  "add": [
+   "Dạng <b>N1ならでは〜ない</b> nghĩa là “không phải N1 thì không… được”.",
+   "Ví dụ: この繊細な味は、老舗ならでは出せないものだ。 (Hương vị tinh tế này chỉ tiệm lâu đời mới làm ra được.)"
+  ]
+ },
+ {
+  "id": "g2.1.1",
+  "add": [
+   "Văn nói hay dùng <b>〜ばいいだけの話だ</b> với nghĩa tương tự.",
+   "Thường có vế điều kiện đi trước: <b>〜なら</b>, <b>〜たら</b>, <b>〜ても</b>."
+  ]
+ },
+ {
+  "id": "g2.1.2",
+  "add": [
+   "Hay đi với <b>ただ</b>, <b>単に</b> (<b>ただ〜だけのことだ</b>).",
+   "Phân biệt với <b>〜だけのことはある</b> (N2): quả không uổng, xứng đáng với… (<b>さすがプロだけのことはある</b>)."
+  ]
+ },
+ {
+  "id": "g2.1.3",
+  "add": [
+   "Với nghĩa “mới N mà đã…”, N là con số nhỏ đến bất ngờ, hay đi với <b>わずか</b> (<b>わずか5歳にして</b>…)."
+  ]
+ },
+ {
+  "id": "g2.1.4",
+  "add": [
+   "Cụm hay gặp: <b>最初にして最後</b> (đầu tiên cũng là cuối cùng), <b>簡にして要を得る</b> (ngắn gọn mà đủ ý)."
+  ]
+ },
+ {
+  "id": "g2.1.5",
+  "add": [
+   "Cách nói cứng, văn viết; ý gần với <b>Nなのに</b>, <b>Nでありながら</b>."
+  ]
+ },
+ {
+  "id": "g2.1.6",
+  "add": [
+   "Thường dùng dạng <b>Nにして初めて〜できる</b> (phải là N mới làm được).",
+   "Thành ngữ <b>この親にしてこの子あり</b>: cha nào con nấy (thường mang ý chê)."
+  ]
+ },
+ {
+  "id": "g2.1.7",
+  "add": [
+   "<b>往々にして</b> nghĩa là “thường hay (xảy ra)”, hay nói về xu hướng không tốt, khác hẳn nghĩa “bẩm sinh” của <b>生まれながらにして</b>.",
+   "Cụm khác hay gặp: <b>居ながらにして</b> (ngồi một chỗ, không cần đi đâu mà vẫn…)."
+  ]
+ },
+ {
+  "id": "g2.2.1",
+  "add": [
+   "Cách nối: <b>Vる</b> / <b>Vない</b> + <b>始末だ</b>; cụm cố định <b>この始末だ</b> (ra nông nỗi này đây).",
+   "Phía trước hay có <b>あげくの果てに</b>, <b>ついには</b>, <b>とうとう</b>, <b>〜まで</b>.",
+   "Phân biệt với <b>Vたあげく</b> (N2): <b>あげく</b> nối hai vế “sau bao nhiêu… cuối cùng thì”, còn <b>始末だ</b> đứng cuối câu, nhấn mạnh sự phê phán, chán nản với kết cục tồi tệ."
+  ]
+ },
+ {
+  "id": "g2.2.2",
+  "add": [
+   "Phân biệt với <b>Vたなり</b>: “cứ thế, giữ nguyên trạng thái” (<b>出て行ったなり戻らない</b>: đi rồi không quay về nữa)."
+  ]
+ },
+ {
+  "id": "g2.2.3",
+  "add": [
+   "Dạng liệt kê <b>N1であれN2であれ</b> = dù là N1 hay N2 thì cũng…; cụm hay gặp <b>何であれ</b>, <b>誰であれ</b>, <b>どうであれ</b>.",
+   "Đừng nhầm với <b>であれ</b> mệnh lệnh cổ trong khẩu hiệu (<b>常に謙虚であれ</b> = hãy luôn khiêm tốn)."
+  ]
+ },
+ {
+  "id": "g2.2.4",
+  "add": [
+   "Cách nối: <b>Vない</b> + <b>までも</b> (<b>言わないまでも</b>); với N thường dùng <b>Nとは言わないまでも</b>, <b>Nとまではいかないまでも</b>."
+  ]
+ },
+ {
+  "id": "g2.2.7",
+  "add": [
+   "Dạng khẳng định–phủ định: <b>VようがVまいが</b> / <b>VようとVまいと</b> (dù có V hay không): <b>行こうが行くまいが</b>.",
+   "Vế sau hay là <b>〜の自由だ</b>, <b>〜の勝手だ</b>, <b>関係ない</b>, <b>構わない</b>."
+  ]
+ },
+ {
+  "id": "g2.3.2",
+  "add": [
+   "Cách nối: <b>N</b> / <b>Vる</b> + <b>ともなると</b> (<b>いざ自分で店を開くともなると</b>…)."
+  ]
+ },
+ {
+  "id": "g2.3.3",
+  "add": [
+   "Cách nối: <b>V/Aい普通形</b>, <b>N/Aな</b> (bỏ <b>だ</b>) + <b>とあっては</b>.",
+   "Mang sắc thái điều kiện “nếu đã là (tình huống đặc biệt) như vậy thì…” nên dùng được cả cho tình huống giả định; còn <b>とあって</b> chỉ nêu sự việc thực tế đã/đang xảy ra."
+  ]
+ },
+ {
+  "id": "g2.3.4",
+  "add": [
+   "Cách nối: <b>V/Aい普通形</b>, <b>N/Aな</b> (bỏ <b>だ</b>) + <b>とあれば</b>.",
+   "Cụm hay gặp: <b>必要とあれば</b> (nếu cần), <b>Nのためとあれば</b> (nếu là vì N), <b>Nの頼み/命令とあれば</b>."
+  ]
+ },
+ {
+  "id": "g2.3.5",
+  "add": [
+   "Ngoài <b>N1がN2と相まって</b>, rất hay gặp <b>N1とN2が相まって</b> và <b>Nも相まって</b> (cộng thêm cả N nữa)."
+  ]
+ },
+ {
+  "id": "g2.3.6",
+  "add": [
+   "Vế sau là sự thật đã xảy ra trái dự đoán (thường ở quá khứ); không dùng ý chí, mệnh lệnh, nhờ vả.",
+   "Vế sau hay có <b>意外にも</b>, <b>なんと</b>, <b>実は</b>."
+  ]
+ },
+ {
+  "id": "g2.3.7",
+  "add": [
+   "Phân biệt với <b>〜にしては</b> (so với N thì… trái dự đoán: <b>初心者にしては上手だ</b>); <b>としては</b> ở mẫu này nêu lập trường của người/tổ chức đưa ra ý kiến.",
+   "Vế sau thường là ý kiến, mong muốn, quyết định của chủ thể đó: <b>〜たい</b>, <b>〜と考えております</b>, <b>〜わけにはいかない</b>."
+  ]
+ },
+ {
+  "id": "g3.1.1",
+  "add": [
+   "Cách nối: <b>Vる</b>, <b>Vない</b>, <b>Nの</b> + <b>見込みだ</b> (<b>来月完成の見込み</b>); ngoài ra <b>〜見込みがある/ない</b> = có/không có triển vọng.",
+   "Phân biệt với <b>予定だ</b>: <b>予定</b> là kế hoạch do con người quyết định, <b>見込み</b> là dự đoán dựa trên tình hình, số liệu."
+  ]
+ },
+ {
+  "id": "g3.1.2",
+  "add": [
+   "Cách nối: <b>普通形</b> + <b>とは</b>; <b>N/Aな</b> có thể bỏ <b>だ</b> (<b>彼が犯人とは</b>); hay đi với <b>まさか</b>."
+  ]
+ },
+ {
+  "id": "g3.1.3",
+  "add": [
+   "Cách nối: nghĩa ❶ thường là <b>〜ば/〜たら</b> + <b>Vた/Aかった</b> + <b>だろうに</b> (cũng dùng cho giả định trái với hiện tại: <b>時間があれば行けるだろうに</b>); nghĩa ❷: <b>V/Aい普通形</b>, <b>N/Aな</b> (bỏ <b>だ</b>) + <b>だろうに</b>.",
+   "Ở nghĩa ❶, vế sau có thể lược bỏ, câu kết thúc bằng <b>〜だろうに。</b> như một lời than tiếc."
+  ]
+ },
+ {
+  "id": "g3.1.4",
+  "add": [
+   "Cách nối: <b>V/Aい普通形</b>, <b>Aな</b> + <b>ものを</b>.",
+   "Dạng hay gặp nhất: <b>〜ばいいものを</b>, <b>〜ばよかったものを</b>, <b>〜ていれば〜たものを</b>."
+  ]
+ },
+ {
+  "id": "g3.1.5",
+  "add": [
+   "N thường là danh từ hóa từ tính từ bằng <b>〜さ</b> (<b>寒さ</b>, <b>悔しさ</b>, <b>美しさ</b>).",
+   "Phân biệt với <b>Nといったら</b> (N2: nhắc đến N thì…): <b>日本の山といったら富士山だ</b>."
+  ]
+ },
+ {
+  "id": "g3.1.6",
+  "add": [
+   "Với <b>する</b>: <b>しないで済む</b> / <b>せずに済む</b>.",
+   "Phân biệt với <b>〜ずには済まない / 〜ないでは済まない</b> (N1: không thể không V, bắt buộc phải V) và <b>Nで済む</b> (chỉ cần N là xong: <b>軽いけがで済んだ</b>)."
+  ]
+ },
+ {
+  "id": "g3.2.1",
+  "add": [
+   "Vế sau thường có <b>も</b> hoặc từ nhấn mạnh như <b>何より</b>, <b>さらに</b>; văn phong trang trọng.",
+   "Phân biệt với <b>〜はもちろん / 〜はもとより</b>: những mẫu đó coi A là đương nhiên rồi thêm B, còn <b>もさることながら</b> thừa nhận A nhưng hướng sự chú ý vào B hơn."
+  ]
+ },
+ {
+  "id": "g3.2.2",
+  "add": [
+   "Cách nối: <b>Vる/Vない</b>, <b>Aい</b>, <b>Aな/N</b> (gắn trực tiếp hoặc thêm <b>である</b>) + <b>に越したことはない</b> (<b>安全に越したことはない</b>); cụm cố định <b>それに越したことはない</b>.",
+   "Hàm ý “tốt nhất là vậy, nhưng không bắt buộc”, nên hay nối tiếp bằng <b>〜が、…</b>; thường đi với <b>もちろん</b>, <b>やはり</b>."
+  ]
+ },
+ {
+  "id": "g3.2.3",
+  "add": [
+   "Cách nối: <b>Vない</b> bỏ <b>ない</b> + <b>ぬ</b> (<b>知らぬ</b>; する→<b>せぬ</b>); <b>Aい</b> bỏ <b>い</b> + <b>からぬ</b> (<b>少なからぬ</b>; いい→<b>よからぬ</b>; <b>らしい</b>→<b>らしからぬ</b>).",
+   "Thường đứng trước danh từ; khi làm trạng từ dùng <b>〜からず</b> (<b>少なからず</b>, <b>遠からず</b>)."
+  ]
+ },
+ {
+  "id": "g3.2.4",
+  "add": [
+   "Cách nối: <b>Vます</b> (bỏ ます) + <b>はしない</b> (<b>見はしない</b>, <b>来(き)はしない</b>); động từ <b>Nする</b> → <b>Nしはしない</b> hoặc <b>Nはしない</b>; khả năng: <b>できはしない</b>.",
+   "Văn nói thường đổi thành <b>〜やしない</b> (<b>行きやしない</b>, <b>ありゃしない</b>)."
+  ]
+ },
+ {
+  "id": "g3.2.5",
+  "add": [
+   "Cụm cố định hay gặp: <b>見向きもしない</b> (chẳng thèm ngó tới), <b>びくともしない</b> (không hề lay chuyển), <b>ありもしない</b> (không có thật: <b>ありもしない噂</b>), <b>思いもしない</b> (không ngờ tới)."
+  ]
+ },
+ {
+  "id": "g3.3.1",
+  "add": [
+   "Dạng hay gặp nhất: <b>Vるほどのことではない</b>, hoặc bỏ N: <b>Vるほどでもない</b>, <b>Vるほどではない</b>."
+  ]
+ },
+ {
+  "id": "g3.3.2",
+  "add": [
+   "Cách nối: <b>Vる/Vない</b>, <b>Aい</b>, <b>Aな/N</b> (gắn trực tiếp, không có な) + <b>にもほどがある</b>.",
+   "Cụm hay gặp: <b>冗談にもほどがある</b>, <b>ふざけるにもほどがある</b>, <b>失礼にもほどがある</b>; văn nói, thể hiện sự bực tức."
+  ]
+ },
+ {
+  "id": "g3.3.3",
+  "add": [
+   "Phân biệt với <b>〜ために</b>: <b>べく</b> chỉ dùng cho mục đích có ý chí, chủ ngữ hai vế giống nhau, không đi với động từ không ý chí (× <b>雨が止むべく</b>), văn phong cứng.",
+   "Phân biệt với <b>Vるべくもない</b> (không thể nào V: <b>知るべくもない</b>) và <b>VるべくしてVた</b> (xảy ra là tất yếu: <b>起こるべくして起こった事故</b>)."
+  ]
+ },
+ {
+  "id": "g3.3.4",
+  "add": [
+   "Biến thể: <b>〜たのはいいが</b>, <b>〜たまではよかったが</b>; văn nói: <b>〜たはいいけど</b>."
+  ]
+ },
+ {
+  "id": "g3.3.5",
+  "add": [
+   "Cách nối: <b>Vて</b>, <b>Aくて</b>, <b>N/Aなで</b> + <b>は</b> (<b>〜ては/〜では</b>); hoặc <b>普通形</b> (N/Aな + <b>な</b>) + <b>のでは</b>."
+  ]
+ },
+ {
+  "id": "g3.3.7",
+  "add": [
+   "Cách nối: <b>N1は</b> + <b>N2</b> / gốc <b>Aな</b> + <b>そのものだ</b> (<b>真剣そのもの</b>, <b>健康そのもの</b>).",
+   "Ngoài nghĩa “hệt như”, <b>Nそのもの</b> còn có nghĩa “bản thân N, chính N” (<b>計画そのものに問題がある</b>)."
+  ]
+ },
+ {
+  "id": "g4.1.1",
+  "add": [
+   "Vế trước thường là hành động tiêu cực, vô ích như <b>悩む・後悔する・嘆く・文句を言う・言い訳する</b>, hay đi với <b>今さら・今から・いくら</b>.",
+   "Đồng nghĩa với <b>〜てもしかたがない・〜ても無駄だ</b>; chủ yếu dùng trong hội thoại, câu tiếp theo thường hướng sang việc nên làm (<b>〜よう・〜べきだ</b>)."
+  ]
+ },
+ {
+  "id": "g4.1.2",
+  "add": [
+   "Vế trước luôn ở dạng <b>Vた</b> kể cả khi việc đó chưa xảy ra (giả định); hay đi với <b>いくら・どんなに・たとえ・今さら</b>.",
+   "Cũng hay dùng với <b>せいぜい・〜しか〜ない・〜だけだ</b> để nói kết quả chỉ ở mức thấp, không đáng kể.",
+   "Ví dụ: 今から急いだところで、せいぜい5分早く着くだけだ。 (Giờ có vội thì cùng lắm cũng chỉ đến sớm được 5 phút.)",
+   "Phân biệt với <b>Vたところで</b> (N3, 'vừa làm xong… thì'): <b>家を出たところで雨が降り出した</b> — vế sau là sự việc thực tế đã xảy ra, không có nghĩa nhượng bộ."
+  ]
+ },
+ {
+  "id": "g4.1.3",
+  "add": [
+   "Cách nối: <b>1＋助数詞＋たりとも</b> (<b>一瞬・一日・一刻・一円・一歩・一人たりとも</b>); ngoài ra có cụm cố định <b>何人（なんぴと）たりとも〜ない</b> = bất kỳ ai cũng không…",
+   "Cách nói cứng, văn viết; vế sau thường là ý chí hoặc cấm đoán mạnh: <b>〜てはならない・〜わけにはいかない・〜ことは許されない・〜たくない</b>.",
+   "Phân biệt với <b>一日も〜ない</b>: nghĩa tương tự, nhưng <b>たりとも</b> nhấn mạnh hơn và trang trọng hơn."
+  ]
+ },
+ {
+  "id": "g4.1.4",
+  "add": [
+   "Cùng một động từ được lặp lại ở dạng ý chí và dạng <b>まい</b>; nghĩa như <b>〜ても〜なくても</b> nhưng cứng hơn.",
+   "Vế sau thường là quyết tâm, ý chí của người nói hoặc nhận định không đổi như <b>関係ない・自由だ・〜に変わりはない</b>."
+  ]
+ },
+ {
+  "id": "g4.1.5",
+  "add": [
+   "Cách nối: <b>Vる／Aい／N＋につけ</b>, lặp hai lần với hai từ trái nghĩa hoặc cùng loại; với Aい/N chủ yếu trong cụm cố định: <b>いいにつけ悪いにつけ・良きにつけ悪しきにつけ・うれしいにつけ悲しいにつけ・雨につけ風につけ</b>.",
+   "Phân biệt với <b>〜につけ</b> dùng một lần (N2): <b>見るにつけ・聞くにつけ・思うにつけ</b> + cảm xúc/hồi tưởng = 'mỗi khi… lại…' (<b>この写真を見るにつけ、故郷を思い出す</b>); ngoài ra <b>何かにつけ</b> = hễ có dịp là…"
+  ]
+ },
+ {
+  "id": "g4.1.7",
+  "add": [
+   "Sau N chỉ người còn mang nghĩa 'ngay cả N cũng / N cũng vậy' (≈ <b>〜だって・〜も</b>): <b>私にしたって、言いたいことはある</b>.",
+   "Hay đi với <b>いくら・どんなに・何を〜にしたって</b>; dạng lặp <b>AにしたってBにしたって</b> = dù A hay B thì cũng…"
+  ]
+ },
+ {
+  "id": "g4.2.1",
+  "add": [
+   "Cách nối: <b>N（だ）／普通形＋といえども</b>; hay đi với <b>たとえ・いくら・いかに</b>.",
+   "Dạng cố định: <b>いかなる〜といえども・何人（なんぴと）といえども</b> = bất kể… nào cũng; <b>1＋助数詞＋といえども〜ない</b> (<b>一瞬といえども気を抜けない</b>) giống <b>〜たりとも</b>.",
+   "Phân biệt với <b>〜ても</b>: <b>〜ても</b> dùng cho mọi giả định, mọi văn phong; <b>〜といえども</b> thừa nhận A là sự thật/tư cách đặc biệt (dễ bị coi là ngoại lệ) rồi khẳng định B vẫn đúng, chỉ dùng trong văn viết cứng."
+  ]
+ },
+ {
+  "id": "g4.2.2",
+  "add": [
+   "Với N còn dùng để chuyển sang một phạm vi/trường hợp khác, nhấn mạnh rằng đến N thì tình hình khác hẳn: <b>日常会話はできるが、敬語となると自信がない</b>."
+  ]
+ },
+ {
+  "id": "g4.2.3",
+  "add": [
+   "Các cụm cố định thường gặp: <b>〜とも〜ともつかない</b> (không rõ là A hay B), <b>〜とも〜とも取れる</b> (có thể hiểu là A mà cũng có thể hiểu là B), <b>〜とも〜とも言える</b> (nói là A hay B đều được)."
+  ]
+ },
+ {
+  "id": "g4.2.4",
+  "add": [
+   "Dạng <b>疑問詞（＋助詞）＋ともなく</b>: <b>どこからともなく・誰からともなく・いつからともなく</b> = không rõ từ đâu / ai / từ bao giờ.",
+   "Ví dụ: どこからともなく、カレーのいい匂いが漂ってきた。 (Không biết từ đâu, mùi cà ri thơm phức bay tới.)"
+  ]
+ },
+ {
+  "id": "g4.2.5",
+  "add": [
+   "Vế sau là lời phàn nàn, chê trách đầy cảm xúc của người nói; không dùng câu ý chí, mệnh lệnh hay nhờ vả.",
+   "Phân biệt với <b>〜といったら</b> (N2): <b>〜といったら</b> nhấn mạnh mức độ cảm xúc cực độ, có thể khen hoặc chê (<b>その景色の美しさといったら…</b>); <b>〜ときたら</b> gần như chỉ dùng để chê."
+  ]
+ },
+ {
+  "id": "g4.3.1",
+  "add": [
+   "N1, N2 là các khía cạnh của cùng một đối tượng; vế sau là nhận xét chủ quan, không dùng cho hành động, ý chí hay mệnh lệnh.",
+   "Phân biệt với <b>〜といわず〜といわず</b>: dùng để nói 'không trừ chỗ nào, tất cả đều…', thường miêu tả trạng thái khách quan (<b>手といわず足といわず泥だらけだ</b>); <b>〜といい〜といい</b> nêu ví dụ tiêu biểu để đánh giá."
+  ]
+ },
+ {
+  "id": "g4.3.2",
+  "add": [
+   "Chủ yếu dùng trong văn nói; <b>〜というか</b> dùng một lần còn có nghĩa 'hay nói đúng hơn là' (<b>彼は大胆というか、無謀だ</b>).",
+   "Phân biệt với <b>AというよりB</b>: khẳng định B đúng hơn A; còn <b>AというかBというか</b> để lưng chừng, không chọn hẳn cách nói nào."
+  ]
+ },
+ {
+  "id": "g4.3.3",
+  "add": [
+   "Thường đi kèm động từ nói/phàn nàn phía sau: <b>〜だの〜だのと言う・文句を言う・うるさい</b>; N và Aな gắn trực tiếp (<b>嫌いだの</b>).",
+   "Phân biệt với <b>〜やら〜やら</b> (N2): <b>やら</b> liệt kê sự việc hoặc cảm xúc lẫn lộn (<b>嬉しいやら恥ずかしいやら</b>), còn <b>だの</b> chủ yếu liệt kê lời nói, yêu cầu với giọng bực bội."
+  ]
+ },
+ {
+  "id": "g4.3.4",
+  "add": [
+   "Vế sau thường là lời khuyên, yêu cầu (<b>〜しなさい・〜てください・〜ばいい・〜たらどう</b>); khi liệt kê động từ thường kết thúc bằng <b>〜なり〜なりする</b>.",
+   "Vì hàm ý 'cách nào cũng được', không dùng khi nói với người trên.",
+   "Phân biệt với <b>Vるなり</b> dùng một lần (N1: vừa V xong là liền…): <b>家に帰るなり寝てしまった</b>."
+  ]
+ },
+ {
+  "id": "g4.3.5",
+  "add": [
+   "Đi với mục đích lớn, khát khao mãnh liệt; vế sau là nỗ lực hoặc hành động liều lĩnh, hy sinh; không dùng cho mục đích thường ngày (✕ <b>パンを買わんがためにコンビニへ行く</b>).",
+   "Cụm hay gặp: <b>生きんがため・勝たんがため</b>; <b>来る → 来（こ）んがため</b>."
+  ]
+ },
+ {
+  "id": "g4.3.6",
+  "add": [
+   "Hành động trước <b>んばかり</b> thực tế không xảy ra, chỉ là so sánh phóng đại mức độ (≈ <b>今にも〜しそうなほど</b>); văn viết.",
+   "Cụm rất hay gặp: <b>〜と言わんばかりに／の</b> (như muốn nói rằng…), <b>溢れんばかりの</b>, <b>泣かんばかりに</b>.",
+   "Phân biệt với <b>〜ばかりに</b> (N2): 'chỉ vì… mà (dẫn đến kết quả xấu)', gắn với <b>普通形</b>, không có <b>ん</b>."
+  ]
+ },
+ {
+  "id": "g5.1.1",
+  "add": [
+   "Hay dùng <b>Nも顧みず</b> để nhấn mạnh; cụm thường gặp: <b>危険を顧みず・身の危険も顧みず・家庭を顧みず・周囲の迷惑も顧みず</b>.",
+   "Sắc thái tùy N: khen sự dũng cảm, hy sinh (<b>危険を顧みず人を助ける</b>) hoặc chê sự ích kỷ, vô trách nhiệm (<b>迷惑も顧みず</b>); văn viết."
+  ]
+ },
+ {
+  "id": "g5.1.2",
+  "add": [
+   "N là khó khăn, trở ngại lớn (<b>困難・逆境・怪我・悪天候・周囲の反対</b>); vế sau thường kể lại hành động/thành quả đạt được với thái độ khâm phục.",
+   "Văn viết; vế sau không dùng ý chí, mệnh lệnh, nhờ vả."
+  ]
+ },
+ {
+  "id": "g5.1.4",
+  "add": [
+   "N thường là sự thật, kết quả, kinh nghiệm, ý kiến, tình hình (<b>結果・経験・反省・現状・議論・意見</b>); văn viết, trang trọng (báo cáo, hội nghị).",
+   "Phân biệt với <b>〜に基づいて</b>: <b>に基づいて</b> lấy N làm căn cứ, chuẩn mực để làm đúng theo (luật, dữ liệu); <b>を踏まえて</b> là cân nhắc, tính đến N như tiền đề rồi phát triển tiếp."
+  ]
+ },
+ {
+  "id": "g5.1.5",
+  "add": [
+   "Văn viết; dạng bổ nghĩa <b>N1を経たN2</b>; hay đi với quá trình, thủ tục: <b>審査・議論・紆余曲折・試行錯誤を経て</b>.",
+   "Với địa điểm, nghĩa tương đương <b>〜を経由して</b> (<b>ソウルを経てパリへ向かう</b>)."
+  ]
+ },
+ {
+  "id": "g5.1.6",
+  "add": [
+   "N thường là mốc thời gian gắn với hiện tại (<b>今日・本日・今回・今年度</b>); hay gặp trong thông báo, phát biểu về <b>引退・閉店・廃止・禁煙</b>.",
+   "Thành ngữ khác nghĩa: <b>声を限りに（叫ぶ）</b> = gào, gọi hết cỡ giọng."
+  ]
+ },
+ {
+  "id": "g5.2.1",
+  "add": [
+   "Dạng <b>Vる／N＋に至って（初めて／ようやく）</b> = mãi đến khi tình hình đến mức đó mới…; <b>〜に至っても</b> = dù đã đến mức đó mà vẫn…",
+   "Ví dụ: 死者が出るに至って、ようやく国は対策に乗り出した。 (Mãi đến khi có người chết, nhà nước mới bắt tay vào đối phó.)"
+  ]
+ },
+ {
+  "id": "g5.2.2",
+  "add": [
+   "Ngoại lệ cố định với thời gian rất hay gặp: <b>今日に至るまで・現在に至るまで</b> (cho đến tận ngày nay)."
+  ]
+ },
+ {
+  "id": "g5.2.3",
+  "add": [
+   "Thường dùng sau khi đã nêu một nhóm chung (<b>AもBも〜。Cに至っては〜</b>); vế sau hay kèm <b>〜さえ・〜すら・全く〜ない</b>, thể hiện ngạc nhiên hoặc ngán ngẩm."
+  ]
+ },
+ {
+  "id": "g5.2.4",
+  "add": [
+   "Cách nối: <b>Vる／N（danh từ hành động: 鑑賞・批評・使用）＋にたえる</b>; hay ở dạng bổ nghĩa <b>〜にたえるN</b>.",
+   "Viết là <b>堪える</b>; khác <b>〜に耐える</b> = chịu đựng được (<b>高温に耐える素材・厳しい練習に耐える</b>)."
+  ]
+ },
+ {
+  "id": "g5.2.5",
+  "add": [
+   "Nghĩa ❷ hầu như chỉ đi với <b>見る・聞く・読む</b> (<b>見るにたえない・聞くにたえない</b>); nghĩa ❸ chỉ đi với danh từ chỉ cảm xúc và rất trang trọng (phát biểu, thư từ): <b>感謝の念にたえない・遺憾にたえない</b>.",
+   "Phân biệt nghĩa ❸ với <b>〜てたまらない</b>: cùng chỉ cảm xúc mạnh nhưng <b>〜にたえない</b> đi với danh từ Hán, dùng trong dịp trang trọng; <b>〜てたまらない</b> là văn nói, đi với Aい/V."
+  ]
+ },
+ {
+  "id": "g5.2.6",
+  "add": [
+   "Cách nối: <b>Vる／N（danh từ する: 信頼・尊敬・満足・注目）＋に足る</b>; văn viết, hầu như dùng ở dạng bổ nghĩa <b>〜に足るN</b>.",
+   "Ngoài <b>取るに足らない</b>, còn cụm cố định <b>恐れるに足らない（足りない）</b> = không đáng sợ."
+  ]
+ },
+ {
+  "id": "g5.2.7",
+  "add": [
+   "Cách nối: <b>N＋にひきかえ</b>; với mệnh đề: <b>普通形＋のにひきかえ</b> (Aな/N: <b>〜なのにひきかえ</b> hoặc <b>〜であるのにひきかえ</b>).",
+   "Phân biệt với <b>〜に対して</b>: <b>に対して</b> so sánh khách quan, trung tính; <b>にひきかえ</b> mang cảm xúc, đánh giá chủ quan của người nói."
+  ]
+ },
+ {
+  "id": "g5.3.1",
+  "add": [
+   "N là người hoặc tổ chức; vế sau là suy đoán cảm nghĩ của họ, hay kết bằng <b>〜だろう・〜かもしれない・〜はずだ</b>.",
+   "Phân biệt với <b>〜にとって</b>: <b>にとって</b> + đánh giá tính chất (<b>大切だ・難しい</b>); <b>にしたら</b> đặt mình vào vị trí người khác để đoán tâm trạng, suy nghĩ (<b>迷惑だろう・嬉しいはずだ</b>)."
+  ]
+ },
+ {
+  "id": "g5.3.2",
+  "add": [
+   "N cũng có thể là địa vị, cương vị: <b>責任ある立場にあって</b>.",
+   "Phân biệt với <b>〜において</b>: <b>において</b> chỉ nơi chốn/thời gian/lĩnh vực một cách trung tính; <b>にあって</b> nhấn mạnh hoàn cảnh đặc biệt và cách chủ thể ứng xử trong hoàn cảnh đó."
+  ]
+ },
+ {
+  "id": "g5.3.3",
+  "add": [
+   "Cụm hay gặp: <b>命・生死・名誉・信用・評判・将来・沽券（こけん）に関わる</b>; thường ở dạng bổ nghĩa <b>〜に関わる問題／病気</b>.",
+   "Phân biệt với <b>〜に関する</b>: <b>に関する</b> chỉ 'liên quan đến chủ đề' một cách trung tính (<b>経済に関する本</b>); <b>に関わる</b> nhấn mạnh có ảnh hưởng nghiêm trọng tới điều quan trọng."
+  ]
+ },
+ {
+  "id": "g5.3.4",
+  "add": [
+   "Cách nối: <b>N（の）＋いかんで（は）／いかんによって（は）／いかんだ</b>; N là thứ có nhiều mức độ, khả năng (<b>結果・成績・対応・態度・出方・努力</b>); văn viết rất trang trọng.",
+   "<b>〜いかんでは</b> nêu một khả năng cụ thể (thường không mong muốn), vế sau hay kèm <b>〜こともある・〜かもしれない</b>."
+  ]
+ },
+ {
+  "id": "g5.3.5",
+  "add": [
+   "N thường kèm <b>の</b>; cụm rất hay gặp: <b>理由のいかんを問わず・結果のいかんにかかわらず・国籍のいかんを問わず</b>.",
+   "Phân biệt với <b>〜を問わず／〜にかかわらず</b> (N2): gắn trực tiếp N, thường là cặp đối lập (<b>男女を問わず・天候にかかわらず</b>); thêm <b>いかん</b> thì trang trọng hơn, nhấn mạnh 'N như thế nào'."
+  ]
+ },
+ {
+  "id": "g5.3.6",
+  "add": [
+   "N trước <b>に／としてあるまじき</b> là người có tư cách, chức trách (<b>教師・政治家・医者・社会人</b>), N sau thường là <b>行為・発言・態度・振る舞い</b>; văn viết cứng."
+  ]
+ },
+ {
+  "id": "g6.1.1",
+  "add": [
+   "<b>〜たら最後</b> mang tính văn nói hơn <b>〜たが最後</b>; hay dùng để nói về thói quen, tính cách khó thay đổi của ai đó (<b>彼は寝たが最後、朝まで起きない</b>)."
+  ]
+ },
+ {
+  "id": "g6.1.2",
+  "add": [
+   "Cách nối: <b>Vる＋が早いか</b> (ít gặp: <b>Vた＋が早いか</b>).",
+   "Phân biệt với <b>〜たとたん（に）</b> (N3): vế sau của <b>とたん</b> là sự việc bất ngờ, ngoài ý muốn; vế sau của <b>が早いか</b> thường là hành động được làm ngay tức thì, nhấn mạnh sự nhanh nhảu."
+  ]
+ },
+ {
+  "id": "g6.1.4",
+  "add": [
+   "<b>いざとなったら</b> thường mang nghĩa 'nếu đến lúc cần thiết/bất đắc dĩ thì…', vế sau có thể là ý chí, phương án dự phòng (<b>いざとなったら私が代わりに行く</b>).",
+   "Cụm liên quan rất hay gặp: <b>いざという時（に）</b> = khi hữu sự, lúc cần kíp."
+  ]
+ },
+ {
+  "id": "g6.1.5",
+  "add": [
+   "Biến thể hay gặp: <b>Nはまだしも</b> (<b>一度はまだしも、二度も同じミスをするなんて</b>); vế sau hay kèm <b>〜とは・〜なんて・〜も</b> để nhấn mạnh mức độ quá đáng."
+  ]
+ },
+ {
+  "id": "g6.1.6",
+  "add": [
+   "Cách nối: <b>普通形（N／Aな không cần だ）＋ならいざ知らず</b>; biến thể <b>Nはいざ知らず</b> (<b>昔はいざ知らず、今は…</b>)."
+  ]
+ },
+ {
+  "id": "g6.2.1",
+  "add": [
+   "<b>なくして</b> là văn viết cứng, hay đi với danh từ trừu tượng chỉ điều kiện thiết yếu (<b>努力・協力・理解・犠牲</b>); cụm hay gặp: <b>〜なくしては語れない</b>.",
+   "Phân biệt với <b>Nなしに</b> (không có <b>は</b>) nghĩa 'mà không…' (<b>断りなしに部屋に入る</b>): vế sau không bắt buộc phủ định."
+  ]
+ },
+ {
+  "id": "g6.2.2",
+  "add": [
+   "Phân biệt với <b>Vた＋までだ／までのことだ</b>: nghĩa khác hẳn là 'chỉ là đã… thôi, không có ý gì khác', dùng để thanh minh (<b>本当のことを言ったまでだ</b>)."
+  ]
+ },
+ {
+  "id": "g6.2.3",
+  "add": [
+   "Vế điều kiện hay ở dạng <b>〜てしまえば／〜てしまったら</b>; cụm cố định: <b>〜と言ってしまえばそれまでだ（が）</b> = nói vậy thì hết chuyện (nhưng thực ra vẫn còn điều đáng bàn)."
+  ]
+ },
+ {
+  "id": "g6.2.4",
+  "add": [
+   "Động từ trước thường ở thể khả năng hoặc chỉ mức độ đạt được (<b>話せる・できる・出せる・輸出される</b>), hay đi với <b>今では・ついに・ようやく</b>."
+  ]
+ },
+ {
+  "id": "g6.2.5",
+  "add": [
+   "Vế sau thường là <b>〜わけにはいかない・〜ざるを得ない・〜なければならない・〜とは言えない</b>.",
+   "Đừng nhầm với nghĩa vị trí cơ bản: <b>駅の手前</b> = phía trước, ngay trước khi tới ga."
+  ]
+ },
+ {
+  "id": "g6.2.6",
+  "add": [
+   "Nghĩa đúng: 'Vì (cũng) … nên…' — nêu một lý do nhẹ làm cái cớ cho quyết định, đề xuất.",
+   "Cách nối: <b>普通形＋ことだし</b>; Aな: <b>Aな／Aである＋ことだし</b>; N: <b>Nの／Nである＋ことだし</b>."
+  ]
+ },
+ {
+  "id": "g6.3.1",
+  "add": [
+   "Cách nối: <b>Nの＋ごとく／ごときN／ごとし</b>; <b>Vる・Vた＋（が）ごとく／ごとし</b>; hay gặp nhất <b>普通形（N・Aな＋である）＋かのごとく／かのごときN</b> (= <b>かのように</b>).",
+   "<b>ごとく</b> bổ nghĩa động từ (= <b>ように</b>), <b>ごときN</b> bổ nghĩa danh từ (= <b>ようなN</b>), <b>ごとし</b> đứng cuối câu (= <b>ようだ</b>); cụm hay gặp: <b>前述のごとく・以下のごとく・例のごとく</b>."
+  ]
+ },
+ {
+  "id": "g6.3.2",
+  "add": [
+   "Gắn trực tiếp sau N, không có <b>の</b> (<b>お前ごとき</b>), khác với <b>Nのごとき</b> = giống như N; sau đó thường có trợ từ: <b>Nごときに・Nごときが・Nごときで</b>.",
+   "Vế sau hay là phủ định hoặc phản vấn: <b>〜ものか・〜はずがない・〜必要はない</b>."
+  ]
+ },
+ {
+  "id": "g6.3.3",
+  "add": [
+   "Văn viết, trang trọng (phát biểu, thư chúc), hay ở cuối câu: <b>ご成功を祈ってやみません</b>; động từ thường gặp thêm: <b>望む・信じる・憧れる</b>.",
+   "Khi nói về ngôi 3 thường dùng dạng bổ nghĩa danh từ: <b>彼が愛してやまない故郷</b>."
+  ]
+ },
+ {
+  "id": "g6.3.4",
+  "add": [
+   "Cách nối: <b>Vない</b> bỏ <b>ない</b> ＋ <b>ずじまい</b> (<b>行かない → 行かずじまい</b>); <b>する → せずじまい</b>.",
+   "Hầu như chỉ dùng cho việc đã qua (<b>〜ずじまいだった・〜ずじまいで終わった</b>), hay đi với <b>結局・とうとう</b>."
+  ]
+ },
+ {
+  "id": "g6.3.5",
+  "add": [
+   "Cách nối: <b>Vない＋ではすまない</b> hoặc <b>Vず＋にはすまない</b> (<b>する → せずにはすまない</b>).",
+   "Phân biệt với <b>〜ないではいられない／〜ずにはいられない</b> (N2): đó là không kìm được cảm xúc, hành động tự phát; <b>〜ないではすまない</b> là bắt buộc phải làm do hoàn cảnh hay chuẩn mực xã hội."
+  ]
+ },
+ {
+  "id": "g7.1.2",
+  "add": [
+   "Cách nối: Aな bỏ な + <b>極まりない</b> / <b>極まる</b> (危険極まりない = 危険極まる); hoặc Aな + <b>なこと極まりない</b>, Aい + <b>こと極まりない</b> (不愉快なこと極まりない, 腹立たしいこと極まりない); không gắn trực tiếp sau Aい (×危ない極まりない).",
+   "<b>極まりない</b> và <b>極まる</b> cùng nghĩa 'cực kỳ'; ない ở đây không mang nghĩa phủ định.",
+   "Cụm <b>感極まる</b> (xúc động tột độ: 感極まって泣き出す) là thành ngữ riêng, dùng 極まる như động từ thường."
+  ]
+ },
+ {
+  "id": "g7.1.3",
+  "add": [
+   "<b>若気の至り</b> là thành ngữ riêng, nghĩa 'do bồng bột, nông nổi thời trẻ', dùng khi tự biện minh hoặc hối lỗi về việc dại dột lúc còn trẻ; không mang nghĩa cảm xúc tột độ.",
+   "Gần như chỉ diễn tả cảm xúc của chính người nói (vinh dự, cảm kích, hổ thẹn), thường kết câu bằng <b>〜の至りです</b> / <b>〜の至りに存じます</b>.",
+   "Phân biệt với <b>〜の極み</b>: の至り hầu như chỉ dùng trong cụm lễ nghi cố định (光栄・恐縮・汗顔・感激の至り); の極み dùng rộng hơn, kể cả miêu tả khách quan trạng thái tiêu cực (疲労の極み, 混乱の極みに達する)."
+  ]
+ },
+ {
+  "id": "g7.1.4",
+  "add": [
+   "Cách nối: Aい + <b>限りだ</b> (羨ましい限りだ); Aな + <b>な限りだ</b> (残念な限りだ).",
+   "Phân biệt với <b>〜限り</b> (N2: 'chừng nào còn…', 'trong phạm vi…', như 生きている限り): <b>〜限りだ</b> đứng cuối câu, sau tính từ cảm xúc, nghĩa 'vô cùng'."
+  ]
+ },
+ {
+  "id": "g7.1.5",
+  "add": [
+   "Cách nối: V thể ない bỏ ない + <b>ねば</b> (行かねば, 食べねば); する → <b>せねば</b>, 来る → <b>来(こ)ねば</b>.",
+   "<b>〜ねば</b> còn là dạng văn viết của điều kiện <b>〜なければ</b> 'nếu không…'. Ví dụ: 努力せねば成功は望めない。 (Nếu không nỗ lực thì không thể mong thành công.)",
+   "Dạng lược <b>〜ねば。</b> ở cuối câu dùng khi tự nhủ, thể hiện quyết tâm (そろそろ帰らねば。)."
+  ]
+ },
+ {
+  "id": "g7.2.1",
+  "add": [
+   "Hay đi với phó từ <b>とかく</b>, <b>どうも</b>, <b>少し</b>, <b>やや</b> (とかく〜きらいがある); chủ ngữ thường là người khác hoặc một nhóm/xã hội (最近の若者は…); văn viết, mang tính nhận xét phê phán.",
+   "Phân biệt với <b>〜がちだ</b> (N3) và <b>〜傾向がある</b>: がちだ chỉ việc hay xảy ra (dùng được cho bản thân, nối với Vます/N); 傾向がある trung tính, khách quan; きらいがある là đánh giá tiêu cực về khuynh hướng vốn có trong bản tính."
+  ]
+ },
+ {
+  "id": "g7.2.2",
+  "add": [
+   "N trước <b>のかい</b> là danh từ chỉ nỗ lực, công sức: 努力・苦労・練習・治療・看病.",
+   "Rất hay gặp dạng <b>〜かいもなく</b> 'dù đã… nhưng vô ích' (努力のかいもなく不合格だった) và <b>そのかいあって</b> ở đầu câu 'nhờ công sức đó mà…'.",
+   "かい viết là <b>甲斐</b>; khi ghép sau Vます đọc thành <b>がい</b> và tạo danh từ: やりがいのある仕事, 生きがいを感じる."
+  ]
+ },
+ {
+  "id": "g7.2.3",
+  "add": [
+   "Trong câu phủ định, vế trước là việc mức độ cao hơn (đương nhiên là không), vế sau là việc cơ bản hơn mà cũng không được. Ví dụ: 彼は漢字はおろか、ひらがなも書けない。 (Anh ấy đừng nói chữ Hán, đến hiragana cũng không viết được.)",
+   "Vế sau thường có <b>も / さえ / すら / まで</b>; không dùng vế sau là ý chí, mệnh lệnh, rủ rê, nhờ vả.",
+   "Phân biệt với <b>〜はもちろん</b> (N3): はもちろん trung tính, dùng được cho việc tốt và vế sau ý chí/mệnh lệnh; はおろか cứng hơn và luôn kèm cảm xúc của người nói."
+  ]
+ },
+ {
+  "id": "g7.2.4",
+  "add": [
+   "Cách nối: V/Aい 普通形 + <b>ばかりか</b>; Aな + <b>な / である</b> + ばかりか; N hoặc Nである + ばかりか (không dùng だ).",
+   "Phân biệt với <b>〜ばかりでなく</b>: ばかりでなく trung tính hơn, vế sau dùng được ý chí, mệnh lệnh, nhờ vả (野菜ばかりでなく肉も食べなさい); ばかりか nhấn mạnh B vượt quá dự đoán, thường kèm ngạc nhiên, nên không dùng các vế đó."
+  ]
+ },
+ {
+  "id": "g7.2.5",
+  "add": [
+   "Phân biệt với <b>〜だらけ</b>: だらけ chỉ có quá nhiều thứ (thường là vật cụ thể, tiêu cực) đến mức bừa bộn (間違いだらけ, ゴミだらけ); ずくめ là mọi mặt/từ đầu đến cuối đều là N, chỉ đi với một số danh từ cố định, kể cả điều tốt (いいことずくめ, 結構ずくめ, 規則ずくめ), không nói ×ゴミずくめ."
+  ]
+ },
+ {
+  "id": "g7.2.6",
+  "add": [
+   "Phân biệt với <b>〜だらけ</b>: だらけ chỉ số lượng nhiều, rải rác khắp nơi, không cần bám trên bề mặt (間違いだらけ, 傷だらけ, 穴だらけ); まみれ chỉ chất lỏng/bột phủ kín bề mặt, nên không nói ×間違いまみれ, ×傷まみれ; với 血・泥・ほこり thì dùng được cả hai.",
+   "Xuất phát từ động từ <b>まみれる</b> (泥にまみれる); thường dùng ở dạng <b>まみれになる</b>, <b>まみれの＋N</b>, <b>まみれで</b>."
+  ]
+ },
+ {
+  "id": "g7.3.1",
+  "add": [
+   "Chủ thể của hai hành động phải là một; vế sau thường là động từ di chuyển như <b>行く・来る・寄る・歩く・出かける</b>, còn N trước がてら là danh từ hành động (散歩・買い物・見物・運動)."
+  ]
+ },
+ {
+  "id": "g7.3.2",
+  "add": [
+   "Cách nối: N + <b>ではあるまいし</b> (văn nói: <b>じゃあるまいし</b>); với động từ dùng V 普通形 + <b>わけではあるまいし</b> / <b>のではあるまいし</b> (一生会えないわけじゃあるまいし)."
+  ]
+ },
+ {
+  "id": "g7.3.3",
+  "add": [
+   "Các cụm cố định cần thuộc: <b>涙ながらに</b> (vừa khóc vừa…), <b>生まれながらに(して) / 生まれながらの</b> (bẩm sinh), <b>昔ながらの</b> (như xưa, truyền thống), <b>居ながらにして</b> (ngồi yên tại chỗ mà vẫn…), <b>いつもながら</b> (như mọi khi).",
+   "<b>子供ながらに</b> mang nghĩa 'dù chỉ là trẻ con, (theo cách của trẻ con) cũng…', gần với <b>〜ながらも</b>, khác với nghĩa 'giữ nguyên trạng thái'."
+  ]
+ },
+ {
+  "id": "g7.3.4",
+  "add": [
+   "Nghĩa ❶: chủ ngữ là người nói (ngôi 1), hay đi với <b>必ず・絶対(に)・きっと</b>, thường ở dạng <b>〜てみせる / 〜てみせます / 〜てみせるぞ</b>.",
+   "Nghĩa ❷ còn dùng khi cố ý thể hiện thái độ cho người khác thấy: <b>笑ってみせる</b>, <b>平気な顔をしてみせる</b> (cười / tỏ ra bình thản cho người khác xem).",
+   "Phân biệt với <b>〜てみる</b> (thử làm): <b>〜てみせる</b> không có nghĩa 'thử'."
+  ]
+ },
+ {
+  "id": "g7.3.5",
+  "add": [
+   "Vế sau thường là <b>〜べきだ / 〜なければならない / 〜てはならない / 〜ものだ</b>, nêu chuẩn mực mà người ở cương vị đó phải có; không dùng để miêu tả sự việc thực tế.",
+   "Văn viết, cứng, sắc thái giáo huấn; <b>もの</b> thường viết là <b>者</b>. <b>たる</b> là dạng cổ của <b>である</b>, nên cũng gặp <b>Nたる＋N</b> (指導者たる人物)."
+  ]
+ },
+ {
+  "id": "g7.3.6",
+  "add": [
+   "Cách nối: N + <b>はさておき</b>; mệnh đề nghi vấn có từ để hỏi + <b>か</b> + <b>はさておき</b> (誰がやるかはさておき).",
+   "Cụm cố định hay gặp: <b>冗談はさておき</b> (thôi đùa, nói nghiêm túc), <b>それはさておき</b> (chuyển sang chuyện khác), <b>何はさておき</b> (trước tiên, ưu tiên hơn mọi việc)."
+  ]
+ },
+ {
+  "id": "g8.1.1",
+  "add": [
+   "Diễn tả cảm xúc của chính người nói trước một sự việc bên ngoài (tin tức, hoàn cảnh người khác); nói về ngôi 3 cần thêm <b>ようだ / らしい</b>. <b>得ない</b> đọc là <b>えない</b>, thường viết <b>禁じえない</b>."
+  ]
+ },
+ {
+  "id": "g8.1.2",
+  "add": [
+   "<b>術</b> ở đây đọc là <b>すべ</b> (không đọc じゅつ); cách nói cứng, văn viết, sắc thái bất lực; hay gặp dạng nhấn mạnh <b>〜術もない</b> (知る術もない, なす術もなく)."
+  ]
+ },
+ {
+  "id": "g8.1.3",
+  "add": [
+   "Cách nối: Vて / Aい → <b>くて</b> / Aな・N + <b>で</b> + <b>(は)かなわない</b>, <b>(は)やりきれない</b>.",
+   "Phân biệt với <b>〜てたまらない</b> (N3): たまらない dùng được cho cảm xúc tích cực và mong muốn (嬉しくてたまらない, 会いたくてたまらない); かなわない / やりきれない chỉ dùng cho điều gây khó chịu, phiền phức, không chịu nổi."
+  ]
+ },
+ {
+  "id": "g8.1.4",
+  "add": [
+   "Động từ đi trước hầu như là động từ phát ngôn: <b>言って・公言して・断言して・豪語して・主張して</b>.",
+   "Thường dùng để miêu tả người khác (ngôi 3) với sắc thái ngạc nhiên hoặc phê phán, ít dùng cho bản thân."
+  ]
+ },
+ {
+  "id": "g8.1.5",
+  "add": [
+   "Dạng kết câu <b>〜ずともよい</b> = <b>〜なくてもよい</b> (không cần phải…), sắc thái cổ, trang trọng. Ví dụ: そんなに心配せずともよい。 (Không cần phải lo lắng đến thế.)",
+   "来る → <b>来(こ)ずとも</b>."
+  ]
+ },
+ {
+  "id": "g8.1.6",
+  "add": [
+   "する → <b>すべからず</b> (gặp nhiều hơn <b>するべからず</b>).",
+   "Dạng bổ nghĩa danh từ: <b>Vるべからざる＋N</b> 'không được / không thể…': <b>欠くべからざる</b> (không thể thiếu), <b>許すべからざる</b>行為 (hành vi không thể tha thứ)."
+  ]
+ },
+ {
+  "id": "g8.2.1",
+  "add": [
+   "Cách nối đặc biệt: する → <b>しやしない</b>, 来る → <b>来(き)やしない</b>; văn nói hay rút gọn: <b>ありゃしない</b>, <b>わかりゃしない</b>; cấu trúc liên quan <b>Aい＋ったらありゃしない</b> = cực kỳ… (うるさいったらありゃしない).",
+   "Văn nói thân mật, cảm xúc mạnh; không dùng trong văn bản trang trọng hay với người trên."
+  ]
+ },
+ {
+  "id": "g8.2.2",
+  "add": [
+   "Động từ đi trước thường là <b>言う・言い出す・数える・挙げる・考え出す・心配する・上を見る</b>; hay hàm ý 'nên dừng lại vì làm mãi cũng vô ích' (<b>〜たらきりがないので、この辺で…</b>)."
+  ]
+ },
+ {
+  "id": "g8.2.3",
+  "add": [
+   "Trong văn bản hành chính, pháp luật thường lược も: <b>〜て差し支えない</b> / <b>Nで差し支えない</b> (<b>〜と考えて差し支えない</b>: có thể coi là…)."
+  ]
+ },
+ {
+  "id": "g8.2.5",
+  "add": [
+   "Chủ ngữ hai vế là một; hai việc diễn ra song song trong thời gian dài, không dùng cho hai hành động nhất thời cùng lúc (×テレビを見るかたわら、ご飯を食べる → dùng <b>ながら</b>)."
+  ]
+ },
+ {
+  "id": "g9.1.1",
+  "add": [
+   "Vế sau không dùng ý chí, mệnh lệnh, nhờ vả; không dùng cho sự việc chỉ xảy ra một lần.",
+   "Phân biệt với <b>〜たとたん(に)</b> (N3): たとたん dùng cho một sự việc bất ngờ xảy ra một lần (ドアを開けたとたん、猫が飛び出した); そばから dùng cho việc lặp đi lặp lại, hàm ý bực bội."
+  ]
+ },
+ {
+  "id": "g9.1.2",
+  "add": [
+   "Hay gặp: <b>言いそびれる・聞きそびれる・渡しそびれる・寝そびれる</b> (lỡ mất lúc buồn ngủ, rồi không ngủ được).",
+   "Phân biệt với <b>〜そこなう / 〜そこねる</b> (N2): ngoài nghĩa 'lỡ dịp', そこなう còn có nghĩa 'làm hỏng, làm sai' (書きそこなう: viết hỏng); そびれる chỉ có nghĩa lỡ mất thời cơ."
+  ]
+ },
+ {
+  "id": "g9.1.3",
+  "add": [
+   "<b>ためし</b> viết là <b>例</b> (tiền lệ), nghĩa đen 'chưa có tiền lệ'; hay đi với <b>一度も / 今まで</b> và dùng cho việc lẽ ra phải xảy ra nhưng chưa lần nào xảy ra (彼が時間どおりに来たためしがない)."
+  ]
+ },
+ {
+  "id": "g9.1.4",
+  "add": [
+   "Chia như động từ nhóm I; thường dùng ở dạng <b>めいた＋N</b>, <b>めいている</b>, <b>めいてきた</b> (春めいてきた), ít dùng nguyên dạng めく ở cuối câu.",
+   "Phân biệt với <b>〜っぽい</b> (N3) và <b>〜じみる</b>: っぽい là văn nói, dùng với rất nhiều từ (子供っぽい, 忘れっぽい); じみる thường tiêu cực (子供じみた); めく chỉ đi với số ít danh từ, sắc thái 'thoáng có dấu hiệu/hơi hướng của'."
+  ]
+ },
+ {
+  "id": "g9.1.5",
+  "add": [
+   "Cách nối: Vる / Vない, Aい, Aな + <b>な</b> + <b>ものがある</b>.",
+   "Làm rõ nghĩa: người nói cảm nhận mạnh một tính chất có thật ở đối tượng, dựa trên sự việc cụ thể ('có cái gì đó thật sự…'), dùng cả tích cực lẫn tiêu cực; hay gặp khung <b>Nには〜ものがある</b> và đi với <b>何か・どこか</b>."
+  ]
+ },
+ {
+  "id": "g9.2.1",
+  "add": [
+   "Cách nối: N + <b>をいいことに</b>; V/Aい 普通形 + <b>の / こと</b> + をいいことに; Aな・N + <b>な / である</b> + <b>の / こと</b> + をいいことに.",
+   "Phân biệt với <b>〜をきっかけに / 〜を機に</b> (N2): hai mẫu này trung tính, chỉ dịp dẫn đến thay đổi; をいいことに hàm ý lợi dụng để làm điều không tốt, mang ý phê phán."
+  ]
+ },
+ {
+  "id": "g9.2.3",
+  "add": [
+   "Cách nối: Vて / Aい → <b>くて</b> / Aな・N + <b>であって</b> + <b>しかるべきだ</b> (公平であってしかるべきだ); bổ nghĩa danh từ: <b>〜てしかるべき＋N</b>.",
+   "Thường dùng để phê phán thực tế chưa đúng lẽ: <b>〜てしかるべきだ(のに)</b>, <b>〜てしかるべきではないか</b>; しかるべき viết là <b>然るべき</b>."
+  ]
+ },
+ {
+  "id": "g9.2.4",
+  "add": [
+   "Làm rõ nghĩa: hai hành động luân phiên, lặp đi lặp lại (A rồi B rồi lại A), không phải xảy ra cùng một lúc.",
+   "Cụm cố định: <b>行きつ戻りつ</b> (đi tới đi lui), <b>浮きつ沈みつ</b> (lúc nổi lúc chìm), <b>抜きつ抜かれつ</b> (vượt qua vượt lại), <b>持ちつ持たれつ</b> (nương tựa lẫn nhau), <b>差しつ差されつ</b> (rót rượu cho nhau), <b>追いつ追われつ</b> (đuổi bắt nhau).",
+   "Dùng ở dạng <b>〜つ〜つする</b> hoặc <b>〜つ〜つの＋N</b>."
+  ]
+ },
+ {
+  "id": "g9.2.5",
+  "add": [
+   "Khi mang ý phê phán, vế sau hay là <b>〜たくない / 〜必要はない / 〜ことはない / 〜とは思わない</b>; <b>そこまでして</b> là cách nói rất thường gặp."
+  ]
+ }
+]

@@ -1,0 +1,233 @@
+{
+ "丸々": {
+  "use": "trực tiếp / ＋と",
+  "rule": "R2",
+  "note": "<b>丸々と太った</b> (mũm mĩm) dùng と; <b>丸々一日</b> (trọn một ngày) dùng trực tiếp"
+ },
+ "丸ごと": {
+  "use": "trực tiếp",
+  "rule": "R6"
+ },
+ "僅か": {
+  "use": "＋に",
+  "rule": "R7",
+  "note": "<b>僅かに</b> + động từ/tính từ; <b>僅か</b> + số lượng (僅か3人); <b>僅かな</b> + danh từ"
+ },
+ "しょんぼり": {
+  "use": "(＋と)",
+  "rule": "R4",
+  "suru": true
+ },
+ "ぎくしゃく": {
+  "use": "(＋と)",
+  "rule": "R3",
+  "suru": true,
+  "note": "hay dùng <b>ぎくしゃくする / ぎくしゃくした関係</b>"
+ },
+ "てきぱき": {
+  "use": "(＋と)",
+  "rule": "R3",
+  "suru": true
+ },
+ "ちやほや": {
+  "use": "trực tiếp",
+  "rule": "R3",
+  "suru": true,
+  "note": "hay dùng <b>ちやほやする / ちやほやされる</b>"
+ },
+ "余程": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "<b>よほどの</b> + danh từ"
+ },
+ "てっきり": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "thường đi với <b>〜と思っていた</b>"
+ },
+ "暫く": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "suru": false,
+  "note": "<b>しばらくして</b> = một lúc sau; <b>しばらくの間</b>"
+ },
+ "もとより": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "mẫu <b>AはもとよりB</b> = A đã đành, cả B cũng"
+ },
+ "諸に": {
+  "use": "nguyên dạng",
+  "rule": "R8"
+ },
+ "殊に": {
+  "use": "nguyên dạng",
+  "rule": "R8"
+ },
+ "誠に": {
+  "use": "nguyên dạng",
+  "rule": "R8"
+ },
+ "俄に": {
+  "use": "nguyên dạng",
+  "rule": "R8",
+  "note": "<b>俄かには信じがたい</b>"
+ },
+ "やたら": {
+  "use": "trực tiếp / ＋と / ＋に",
+  "rule": "R6",
+  "note": "やたら・やたらと・やたらに đều dùng được"
+ },
+ "きっかり": {
+  "use": "trực tiếp / ＋に",
+  "rule": "R4",
+  "note": "<b>きっかり</b> + số/giờ (きっかり1時), hoặc <b>きっかりに</b>"
+ },
+ "断然": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "ngoại lệ của nhóm 〜然: <b>断然</b> + tính từ/động từ, không thêm と"
+ },
+ "むっと": {
+  "use": "nguyên dạng",
+  "rule": "R5",
+  "suru": true,
+  "note": "<b>むっとする</b> = nổi cáu"
+ },
+ "からっと": {
+  "use": "nguyên dạng",
+  "rule": "R5",
+  "suru": true
+ },
+ "ぼうっと": {
+  "use": "nguyên dạng",
+  "rule": "R5",
+  "suru": true
+ },
+ "ずばり": {
+  "use": "(＋と)",
+  "rule": "R5"
+ },
+ "突如": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "cũng dùng <b>突如として</b>"
+ },
+ "こりごり": {
+  "use": "＋だ",
+  "rule": null,
+  "suru": true,
+  "note": "chủ yếu làm vị ngữ: <b>〜はもうこりごりだ</b>"
+ },
+ "刻々": {
+  "use": "＋と",
+  "rule": "R2",
+  "note": "<b>刻々と変化する</b>; cũng nói <b>刻一刻と</b>"
+ },
+ "遥か": {
+  "use": "＋に",
+  "rule": "R7",
+  "note": "<b>遥かに</b> + so sánh (遥かに良い); <b>遥か</b> + danh từ thời gian/không gian (遥か昔)"
+ },
+ "散々": {
+  "use": "trực tiếp",
+  "rule": "R2",
+  "note": "<b>散々な</b> + danh từ = thảm hại"
+ },
+ "大層": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "<b>大層な</b> + danh từ = to tát, phóng đại"
+ },
+ "今更": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "<b>今更ながら</b> = giờ mới thấy"
+ },
+ "嫌々": {
+  "use": "trực tiếp",
+  "rule": "R2",
+  "note": "cũng dùng <b>嫌々ながら</b>"
+ },
+ "とっさに": {
+  "use": "nguyên dạng",
+  "rule": "R8",
+  "note": "<b>とっさの</b> + danh từ (とっさの判断)"
+ },
+ "然も": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "<b>さも〜そうに / かのように</b>"
+ },
+ "兎角": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "suru": false,
+  "note": "<b>とかく〜がちだ</b>"
+ },
+ "強いて": {
+  "use": "nguyên dạng",
+  "rule": "R8",
+  "note": "<b>強いて言えば</b> = nếu buộc phải nói"
+ },
+ "いとも": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "gần như cố định: <b>いとも簡単に / いともたやすく</b>"
+ },
+ "到底": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "Thường đi với phủ định (<b>到底〜ない</b>)"
+ },
+ "一向に": {
+  "use": "nguyên dạng",
+  "rule": "R8",
+  "note": "Thường đi với phủ định (<b>一向に〜ない</b>)"
+ },
+ "一概に": {
+  "use": "nguyên dạng",
+  "rule": "R8",
+  "note": "Thường đi với phủ định (<b>一概に〜とは言えない</b>)"
+ },
+ "一切": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "Thường đi với phủ định (<b>一切〜ない</b>)"
+ },
+ "さほど": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "Thường đi với phủ định (<b>さほど〜ない</b>)"
+ },
+ "いささか": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "<b>いささかも〜ない</b> = không một chút nào"
+ },
+ "まして": {
+  "use": "nguyên dạng",
+  "rule": "R8",
+  "note": "<b>AさえBのに、ましてCは…</b>"
+ },
+ "所詮": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "thường kèm đánh giá tiêu cực: <b>所詮〜にすぎない</b>"
+ },
+ "たかが": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "<b>たかが〜、されど〜</b>"
+ },
+ "今一": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "cũng làm vị ngữ: <b>いまいちだ</b>"
+ },
+ "自ずから": {
+  "use": "trực tiếp",
+  "rule": "R6",
+  "note": "cũng nói <b>自ずと</b>"
+ }
+}

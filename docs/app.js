@@ -112,13 +112,28 @@
   // card ids: type:itemId:dir  (types v k g t)
   function cardsFor(type, inLesson, dir) {
     const out = [];
-    if (type === 'v') D.vocab.forEach((v) => inLesson(v) && out.push(`v:${v.id}:${dir}`));
+    if (type === 'v') D.vocab.forEach((v) => inLesson(v) && wcFilter(v) && out.push(`v:${v.id}:${dir}`));
     if (type === 'k') D.kanji.forEach((k) => inLesson(k) && out.push(`k:${k.id}:${dir}`));
     if (type === 'g') D.grammar.forEach((g) => inLesson(g) && out.push(`g:${g.id}:${dir}`));
     if (type === 't') D.grammar.forEach((g) => inLesson(g) && g.tr.forEach((t, i) => t.ja && t.vi && out.push(`t:${g.id}#${i}:vj`)));
     return out;
   }
   const itemOfCard = (cid) => cid.split(':')[1];
+  let WC = 'all';
+  const WC_OPTS = [['all', 'Tất cả'], ['verb', 'Động từ'], ['v1', 'Nhóm 1'], ['v2', 'Nhóm 2'], ['v3', 'Nhóm 3 (する)'], ['tu', 'Tự động từ'], ['tha', 'Tha động từ'], ['adv', 'Phó từ'], ['noun', 'Danh từ'], ['adj', 'Tính từ']];
+  function wcMatch(v, wc) {
+    switch (wc) {
+      case 'verb': return isVerb(v) || /する/.test(v.pos);
+      case 'v1': return v.vg === '1'; case 'v2': return v.vg === '2'; case 'v3': return v.vg === '3';
+      case 'tu': return v.vt === 'tự' || v.vt === 'tự/tha';
+      case 'tha': return v.vt === 'tha' || v.vt === 'tự/tha';
+      case 'adv': return isAdv(v);
+      case 'noun': return /\(N/.test(v.pos);
+      case 'adj': return /A ?[いな]/.test(v.pos);
+      default: return true;
+    }
+  }
+  const wcFilter = (v) => wcMatch(v, WC);
 
   // ------------------------------------------------------------------ TTS
   let jaVoice = null;
@@ -145,6 +160,29 @@
 
   // ------------------------------------------------------------------ shared renderers
   const lessonRef = (x) => `<span class="ref">Chương ${x.c} · Bài ${x.l}</span>`;
+  const VG = { 1: 'Nhóm 1', 2: 'Nhóm 2', 3: 'Nhóm 3' };
+  const VT = { 'tự': 'Tự động từ', 'tha': 'Tha động từ', 'tự/tha': 'Tự & tha' };
+  const isVerb = (v) => /\(V|\/V/.test(v.pos);
+  const isAdv = (v) => /PT/.test(v.pos);
+  function wordClassChips(v) {
+    let h = '';
+    if (v.vg) h += `<span class="wc wc-g" title="${isVerb(v) ? 'Nhóm động từ' : 'Danh từ + する (nhóm 3)'}">${isVerb(v) ? VG[v.vg] : 'する · nhóm 3'}</span>`;
+    if (v.vt) h += `<span class="wc wc-t${v.vt === 'tha' ? ' tha' : v.vt === 'tự' ? ' tu' : ''}">${VT[v.vt]}</span>`;
+    if (v.adv) {
+      h += `<span class="wc wc-a" title="Cách dùng phó từ">${esc(v.adv.use)}</span>`;
+      if (v.adv.suru) h += `<span class="wc wc-a">＋する</span>`;
+    }
+    return h;
+  }
+  function wordClassNotes(v) {
+    const out = [];
+    if (v.vnote) out.push(v.vnote);
+    if (v.adv && v.adv.note) out.push(v.adv.note);
+    const rule = v.adv && v.adv.rule && D.advRules && D.advRules[v.adv.rule];
+    let h = out.length ? `<div class="wc-note">${out.join('<br>')}</div>` : '';
+    if (rule) h += `<details class="wc-rule"><summary>Quy tắc chung ${esc(v.adv.rule)}</summary>${rule}</details>`;
+    return h;
+  }
   function vocabBody(v, opts = {}) {
     const ks = [...new Set(Array.from(v.w).filter(isKanji))];
     const rel = ks.map((c) => {
@@ -155,7 +193,8 @@
     }).join('');
     return `
       <div class="fc-head"><span class="w jp">${esc(v.w)}</span><span class="r jp">${esc(v.r)}</span>${spk(v.r || v.w)}</div>
-      <div class="chips" style="gap:6px">${v.pos ? `<span class="pos">${esc(v.pos)}</span>` : ''}${v.hv ? `<span class="hv">${esc(v.hv)}</span>` : ''}${opts.ref === false ? '' : lessonRef(v)}</div>
+      <div class="chips" style="gap:6px">${v.pos ? `<span class="pos">${esc(v.pos)}</span>` : ''}${v.hv ? `<span class="hv">${esc(v.hv)}</span>` : ''}${wordClassChips(v)}${opts.ref === false ? '' : lessonRef(v)}</div>
+      ${wordClassNotes(v)}
       <ul class="means">${v.m.map((m) => `<li>${esc(m.t)}${m.n ? `<span class="n">${esc(m.n)}</span>` : ''}</li>`).join('')}</ul>
       <ul class="exs">${v.ex.map((e) => `<li><div class="ja">${e.ja} ${spk(e.ja)}</div><div class="vi">${esc(e.vi)}</div></li>`).join('')}</ul>
       ${v.notes.length ? `<div class="note">${v.notes.join('<br>')}</div>` : ''}
@@ -190,6 +229,8 @@
       ${structHTML(g.struct)}
       ${keys}
       ${g.notes.length ? `<ul class="g-notes">${g.notes.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}
+      ${g.supp && g.supp.length ? `<div class="supp"><div class="supp-h">Bổ sung <span>(ngoài giáo trình)</span></div><ul>${g.supp.map((n) => `<li>${n}</li>`).join('')}</ul></div>` : ''}
+      ${g.fixnote ? `<div class="fixnote">✎ Đã sửa lỗi in: ${esc(g.fixnote)}</div>` : ''}
       ${g.ex.length ? `<div class="section-title">Ví dụ</div><ol class="g-ex">${g.ex.map((e) => `<li>${e} ${spk(e)}</li>`).join('')}</ol>` : ''}
       ${opts.tr !== false && g.tr.length ? `<div class="section-title">Luyện dịch <span class="muted small" style="text-transform:none;letter-spacing:0">(chạm để hiện đáp án)</span></div><ul class="tr-list">${g.tr.map((t) => `<li><div class="vi">${esc(t.vi)}</div><div class="ja hide" data-reveal>${t.ja || '—'}</div></li>`).join('')}</ul>` : ''}
       ${opts.mates !== false && mates.length ? `<div class="section-title">Mẫu gần nghĩa</div><div class="mates">${mates.slice(0, 12).map((m) => {
@@ -257,6 +298,7 @@
 
   // ------------------------------------------------------------------ home
   function progressOf(cards) {
+    WC = 'all';
     let known = 0, learn = 0;
     for (const c of cards) { const s = status(c); if (s === 'known') known++; else if (s === 'learn') learn++; }
     return { known, learn, total: cards.length };
@@ -297,6 +339,7 @@
             <b>${D.grammar.reduce((a, g) => a + g.tr.filter((x) => x.ja).length, 0)}</b> câu luyện dịch có đáp án
           </div>
           <div class="muted small" style="margin-top:8px">Chương 1–9 · ${lessons.length} bài · cập nhật ${esc(D.built)}</div>
+          <div class="muted small" style="margin-top:4px">Nhóm & tự/tha động từ, cách dùng phó từ: tham khảo <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" target="_blank" rel="noopener">JMdict</a> (EDRDG, CC BY-SA 4.0).</div>
         </div>
       </div>
       <div class="grid k4">
@@ -352,6 +395,7 @@
     LS.del('cardsQuick');
     const draw = () => {
       const deck = DECKS.find((d) => d.id === st.deck);
+      WC = st.deck === 'v' ? (st.wc || 'all') : 'all';
       if (!deck.dirs.find((d) => d[0] === st.dir)) st.dir = deck.dirs[0][0];
       const sel = new Set(st.sel);
       const inLesson = (x) => sel.has(x.c + '.' + x.l);
@@ -365,6 +409,7 @@
         <div class="card pad setup">
           <div class="setup-row"><span class="lbl">Bộ thẻ</span><div class="seg" id="deck">${DECKS.map((d) => `<button data-v="${d.id}" class="${d.id === st.deck ? 'on' : ''}">${d.name}</button>`).join('')}</div></div>
           <div class="setup-row"><span class="lbl">Chiều</span><div class="seg" id="dir">${deck.dirs.map(([v, n]) => `<button data-v="${v}" class="${v === st.dir ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+          ${st.deck === 'v' ? `<div class="setup-row"><span class="lbl">Loại từ</span><div class="chips" id="wc">${WC_OPTS.map(([v, n]) => `<button class="chip sm ${v === (st.wc || 'all') ? 'on' : ''}" data-v="${v}">${n}</button>`).join('')}</div></div>` : ''}
           <div class="setup-row"><span class="lbl">Chế độ</span><div class="seg" id="mode">
             ${[['srs', 'Đến hạn + thẻ mới'], ['all', 'Ngẫu nhiên tất cả'], ['hard', 'Thẻ hay quên'], ['star', 'Đã đánh dấu ★']].map(([v, n]) => `<button data-v="${v}" class="${v === st.mode ? 'on' : ''}">${n}</button>`).join('')}
           </div></div>
@@ -378,6 +423,7 @@
           </div>
         </div>`;
       const bindSeg = (id, key, num) => $$(`#${id} button`, view).forEach((b) => b.onclick = () => { st[key] = num ? +b.dataset.v : b.dataset.v; LS.set('cardsCfg', st); draw(); });
+      $$('#wc button', view).forEach((b) => b.onclick = () => { st.wc = b.dataset.v; LS.set('cardsCfg', st); draw(); });
       bindSeg('deck', 'deck'); bindSeg('dir', 'dir'); bindSeg('mode', 'mode'); bindSeg('nl', 'newLimit', true);
       $$('[data-ls]', view).forEach((ch) => ch.onclick = () => { const k = ch.dataset.ls; sel.has(k) ? sel.delete(k) : sel.add(k); st.sel = [...sel]; LS.set('cardsCfg', st); draw(); });
       $$('[data-ch]', view).forEach((h) => h.onclick = () => {
@@ -870,6 +916,7 @@
         <div class="seg" id="bk">${[['vocab', 'Từ vựng'], ['kanji', 'Kanji'], ['grammar', 'Ngữ pháp']].map(([v, n]) => `<button data-v="${v}" class="${v === kind ? 'on' : ''}">${n}</button>`).join('')}</div>
         <input type="search" id="bq" placeholder="Tìm kiếm…" value="${esc(f.q)}">
         <select id="bc"><option value="0">Mọi chương</option>${chapters().map((c) => `<option value="${c}" ${f.c === c ? 'selected' : ''}>Chương ${c}</option>`).join('')}</select>
+        ${kind === 'vocab' ? `<select id="bw">${WC_OPTS.map(([v, n]) => `<option value="${v}" ${(f.wc || 'all') === v ? 'selected' : ''}>${n === 'Tất cả' ? 'Mọi loại từ' : n}</option>`).join('')}</select>` : ''}
         <select id="bl"><option value="0">Mọi bài</option>${[1, 2, 3].map((l) => `<option value="${l}" ${f.l === l ? 'selected' : ''}>Bài ${l}</option>`).join('')}</select>
       </div>
       <div class="list" id="blist"></div>
@@ -880,13 +927,13 @@
       const q = norm(f.q.trim());
       const okL = (x) => (!f.c || x.c === f.c) && (!f.l || x.l === f.l);
       let items;
-      if (kind === 'vocab') items = D.vocab.filter((v) => okL(v) && (!q || norm(v.w + ' ' + v.r + ' ' + v.hv + ' ' + v.m.map((m) => m.t).join(' ')).includes(q)));
+      if (kind === 'vocab') items = D.vocab.filter((v) => okL(v) && wcMatch(v, f.wc || 'all') && (!q || norm(v.w + ' ' + v.r + ' ' + v.hv + ' ' + v.m.map((m) => m.t).join(' ')).includes(q)));
       else if (kind === 'kanji') items = D.kanji.filter((k) => okL(k) && (!q || norm(k.k + ' ' + k.hv + ' ' + k.m).includes(q)));
       else items = D.grammar.filter((g) => okL(g) && (!q || norm(plain(g.title) + ' ' + g.meaning + ' ' + g.notes.map(plain).join(' ')).includes(q)));
       const list = $('#blist');
       if (!items.length) { list.innerHTML = '<div class="empty">Không có kết quả.</div>'; $('#bmore').innerHTML = ''; return; }
       list.innerHTML = items.slice(0, limit).map((x) => {
-        if (kind === 'vocab') return row(`v:${x.id}`, `data-vocab="${x.id}"`, `${esc(x.w)}<small>${esc(x.r)}</small>`, `${x.hv ? `<span class="hv">${esc(x.hv)}</span> ` : ''}${esc(x.m.map((m) => m.t).join('; '))}`, x, status(`v:${x.id}:jv`));
+        if (kind === 'vocab') return row(`v:${x.id}`, `data-vocab="${x.id}"`, `${esc(x.w)}<small>${esc(x.r)}</small>`, `${x.hv ? `<span class="hv">${esc(x.hv)}</span> ` : ''}${wordClassChips(x)} ${esc(x.m.map((m) => m.t).join('; '))}`, x, status(`v:${x.id}:jv`));
         if (kind === 'kanji') return row(`k:${x.id}`, `data-kanji="${esc(x.k)}"`, `<span style="font-family:var(--jp-serif);font-size:28px">${esc(x.k)}</span>`, `<span class="hv">${esc(x.hv)}</span> ${esc(x.m)}`, x, status(`k:${x.id}:jv`));
         return row(`g:${x.id}`, `data-grammar="${x.id}"`, `<span style="color:var(--indigo);font-weight:700">${esc(gTitle(x))}</span>`, esc(x.meaning), x, status(`g:${x.id}:jv`));
       }).join('');
@@ -901,6 +948,7 @@
     $('#bq').oninput = (e) => { clearTimeout(tm); tm = setTimeout(() => { f.q = e.target.value; limit = 120; LS.set('browse', f); run(); }, 150); };
     $('#bc').onchange = (e) => { f.c = +e.target.value; limit = 120; LS.set('browse', f); run(); };
     $('#bl').onchange = (e) => { f.l = +e.target.value; limit = 120; LS.set('browse', f); run(); };
+    const bw = $('#bw'); if (bw) bw.onchange = (e) => { f.wc = e.target.value; limit = 120; LS.set('browse', f); run(); };
     run();
   }
 })();

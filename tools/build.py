@@ -35,6 +35,57 @@ def main():
     loose = [g["id"] + " " + g["tp"] for g in data["grammar"] if g["id"] not in seen]
     print(f"clusters: {len(clusters)}, grammar covered {len(seen)}/{len(gids)}; not in any cluster: {loose}")
 
+    # word-class annotations (tools/enrich.py) and authored grammar supplements
+    enrich_p = os.path.join(ROOT, "private", "enrich.json")
+    if os.path.exists(enrich_p):
+        en = json.load(open(enrich_p, encoding="utf-8"))
+        for v in data["vocab"]:
+            info = en["vocab"].get(v["id"])
+            if not info:
+                continue
+            for k in ("vg", "vt", "adv"):
+                if info.get(k):
+                    v[k] = info[k]
+            if info.get("note"):
+                v["vnote"] = info["note"]
+        data["advRules"] = en["adv_rules"]
+        print(f"word-class annotations merged: {len(en['vocab'])}")
+    supp_p = os.path.join(ROOT, "tools", "grammar_supp.json")
+    if os.path.exists(supp_p):
+        supp = {x["id"]: x["add"] for x in json.load(open(supp_p, encoding="utf-8"))}
+        bad = [k for k in supp if k not in gids]
+        if bad:
+            sys.exit(f"grammar_supp.json: unknown ids {bad}")
+        for g in data["grammar"]:
+            if g["id"] in supp:
+                g["supp"] = supp[g["id"]]
+        print(f"grammar supplements merged: {len(supp)}")
+
+    fix_p = os.path.join(ROOT, "tools", "grammar_fixes.json")
+    if os.path.exists(fix_p):
+        fixes = json.load(open(fix_p, encoding="utf-8"))
+        G = {g["id"]: g for g in data["grammar"]}
+        for gid, f in fixes.items():
+            g = G[gid]
+            for a, b in f.get("replace", []):
+                hit = False
+                for key in ("notes", "ex"):
+                    for i, x in enumerate(g[key]):
+                        if a in x:
+                            g[key][i] = x.replace(a, b)
+                            hit = True
+                if not hit:
+                    sys.exit(f"grammar_fixes: '{a}' not found in {gid}")
+            if "meaning" in f:
+                g["meaning"] = f["meaning"]
+            if "title" in f:
+                g["title"] = g["tp"] = f["title"]
+            if "struct" in f:
+                g["struct"] = f["struct"]
+            if "fixnote" in f:
+                g["fixnote"] = f["fixnote"]
+        print(f"grammar fixes applied: {len(fixes)}")
+
     # strip parser-only fields
     for g in data["grammar"]:
         g.pop("subs", None)

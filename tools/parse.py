@@ -253,7 +253,7 @@ def parse_grammar_page(pg, chap, lesson, items):
     first_body = None
     for ln in body_lines:
         t = ln.text.strip()
-        if t[:1] in "❖◦" + CIRC_EX + CIRC_TR or t.startswith("Dịch những câu"):
+        if t[:1] in "❖◦" + CIRC_EX + CIRC_TR or t.startswith("Dịch những câu") or (t[:1] in CIRC_HEAD and ln.y0 > ty1 + 40):
             first_body = ln.y0
             break
     if first_body is None:
@@ -371,7 +371,28 @@ def parse_struct(pg, st):
             sub.ruby = [(remap[a], remap[b - 1] + 1, r) for a, b, r in ln.ruby if a in remap and (b - 1) in remap]
             cols[ci].append((ln.y0, clean_ja(sub.html())))
     cols = [[h for _, h in sorted(c)] for c in cols if c]
-    return {"cols": cols, "extra": extra}
+    return {"cols": [tidy_items(c) for c in cols], "extra": tidy_items(extra)}
+
+
+def tidy_items(items):
+    """Drop leftover furigana, glue a lone '＋' onto the next item, re-join wrapped sentences."""
+    out = []
+    pending = ""
+    for h in items:
+        p = re.sub(r"<rt>.*?</rt>|<[^>]+>", "", h).strip()
+        if re.fullmatch(r"[\u3040-\u309f]{1,4}", p) and out and "<rt>" + p in "".join(out + items):
+            continue  # furigana already shown as ruby elsewhere in the box
+        if p in ("＋", "+"):
+            pending += h
+            continue
+        if out and re.match(r"^[a-zàáảãạăâđèéẻẽẹêìíỉĩịòóỏõọôơùúủũụưỳýỷỹỵ]", p):
+            out[-1] = out[-1] + " " + h
+            continue
+        out.append(pending + h)
+        pending = ""
+    if pending:
+        out.append(pending)
+    return out
 
 
 def parse_answers(pg, chap, lesson, items):
@@ -409,7 +430,15 @@ JA_ONLY = re.compile(r"^[　-ヿ一-鿿＀-￯々〆／/・ー]+$")
 KANA_ONLY = re.compile(r"^[぀-ヿー・ ]+$")
 
 
+TYPOS = {"剥げす": "剥げる"}  # misprints in the textbook itself
+
+
 def fix_vocab(v):
+    # stray decorative "・" picked up on one chapter-3 page
+    v["w"] = TYPOS.get(v["w"].strip("・ "), v["w"].strip("・ "))
+    for mm in v["m"]:
+        mm["t"] = clean_vi(re.sub(r"\s*・\s*(?=\s|$)|(?<=\s)・\s*", " ", mm["t"]).strip("・ "))
+    v["m"] = [mm for mm in v["m"] if mm["t"]]
     m = v["m"]
     if not v["pos"] and m and POS_RE.match(m[0]["t"]):
         v["pos"] = m.pop(0)["t"]
@@ -466,6 +495,15 @@ def main(src, dst):
         k["id"] = f"k{k['c']}.{k['l']}.{i}"
     for g in grammar:
         g["id"] = f"g{g['c']}.{g['l']}.{g['n']}"
+        # a note that is only a Japanese sentence is the tail of the previous note's example
+        merged = []
+        for n in g["notes"]:
+            p = re.sub(r"<rt>.*?</rt>|<[^>]+>", "", n)
+            if merged and p and not re.search(r"[A-Za-zÀ-ỹ]", p):
+                merged[-1] = merged[-1] + " " + n
+            else:
+                merged.append(n)
+        g["notes"] = merged
         st = g["struct"]
         lead = []
         for col in st["cols"] + [st["extra"]]:
@@ -486,7 +524,7 @@ def main(src, dst):
                     ms.append(mm.group(1).strip())
             for sb in g.get("subs", []):
                 plain = re.sub(r"<[^>]+>", "", sb)
-                mm = re.search(r"[(（]([^)）]+)[)）]", plain)
+                mm = re.search(r"[(（](.+)[)）]", plain)
                 if mm:
                     ms.append(mm.group(1).strip())
                 else:
