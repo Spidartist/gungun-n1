@@ -508,3 +508,12 @@ details.box summary { cursor: pointer; font-weight: 700; font-size: 14px; }
 }
 .mic-more summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--ink-2); }
 .mic-set { display: grid; gap: 10px; margin-top: 10px; }
+
+/* sync status (home) */
+.sync-st { margin: 0 0 6px; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.sync-st::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.sync-st[data-state="synced"]::before { background: var(--good); }
+.sync-st[data-state="saving"]::before, .sync-st[data-state="connecting"]::before { background: var(--warn); }
+.sync-st[data-state="offline"]::before { background: var(--muted); }
+.sync-st[data-state="error"] { color: var(--bad); font-weight: 500; }
+.sync-st[data-state="error"]::before { background: var(--bad); }

@@ -86,6 +86,13 @@ def main():
                 g["fixnote"] = f["fixnote"]
         print(f"grammar fixes applied: {len(fixes)}")
 
+    # progress snapshot uploaded to Firestore the first time the cloud copy is empty (see Sync in app.js)
+    seed_p = os.path.join(ROOT, "private", "seed_progress.json")
+    if os.path.exists(seed_p):
+        seed = json.load(open(seed_p, encoding="utf-8"))
+        data["seed"] = {"srs": seed.get("srs", {}), "star": seed.get("star", []), "daylog": seed.get("daylog", {})}
+        print(f"progress seed: {len(data['seed']['srs'])} cards")
+
     # strip parser-only fields
     for g in data["grammar"]:
         g.pop("subs", None)

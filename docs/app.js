@@ -49,6 +49,7 @@
       const data = await decrypt(pw);
       if (remember) LS.set('pw', pw);
       boot(data);
+      Sync.start(pw, data.seed);
     } catch (e) {
       LS.del('pw');
       err.textContent = e.wrong ? 'Sai mật khẩu.' : 'Không tải được dữ liệu (' + e.message + ').';
@@ -92,11 +93,197 @@
   const chapters = () => [...new Set(lessons.map((x) => x.c))];
   const gTitle = (g) => plain(g.title).replace(/^[～〜]\s*/, '〜');
 
-  // ------------------------------------------------------------------ SRS
+  // ------------------------------------------------------------------ progress (localStorage cache + Firestore realtime sync)
   let SRS = LS.get('srs', {});
   let STAR = new Set(LS.get('star', []));
-  const saveSRS = () => LS.set('srs', SRS);
-  const saveStar = () => LS.set('star', [...STAR]);
+  let DAYLOG = LS.get('daylog', {});
+  let onData = null; // re-renders the current screen when progress changes on another device
+  const cacheAll = () => { LS.set('srs', SRS); LS.set('star', [...STAR]); LS.set('daylog', DAYLOG); };
+  function setCard(cid, st) { SRS[cid] = st; LS.set('srs', SRS); Sync.queue('srs', cid, st); }
+  function toggleStar(k) { const on = !STAR.has(k); if (on) STAR.add(k); else STAR.delete(k); LS.set('star', [...STAR]); Sync.queue('star', k, on); return on; }
+  function bumpDay() { const t = String(today()); DAYLOG[t] = (DAYLOG[t] || 0) + 1; LS.set('daylog', DAYLOG); Sync.queue('day', t, 1); }
+  function replaceAll(p) { SRS = p.srs || {}; STAR = new Set(p.star || []); DAYLOG = p.daylog || {}; cacheAll(); Sync.replace(); }
+
+  // Cloud layout: sync/{key}/p/{shard}. key = PBKDF2(password) so only someone with the password can
+  // find the documents (see firestore.rules). Shards split cards by type+chapter ("v5": {c: {cid: "due,ivl,ease,reps,lapses"}})
+  // so each write and each realtime update moves a few KB; "meta" holds {star: {key: true}, day: {day: count}}.
+  const Sync = (() => {
+    const SDK = 'https://www.gstatic.com/firebasejs/12.0.0/';
+    const CONFIG = {
+      apiKey: 'AIzaSyD95VBqg9eNv3_CjkGxoHSr7d2xs74LMa8',
+      authDomain: 'n1-gungun.firebaseapp.com',
+      projectId: 'n1-gungun',
+      storageBucket: 'n1-gungun.firebasestorage.app',
+      messagingSenderId: '186811143936',
+      appId: '1:186811143936:web:5993c4902846a9ea5005e5',
+    };
+    const enc = (s) => s.join(','), dec = (v) => String(v).split(',').map(Number);
+    const shardOf = (cid) => { const m = /^([a-z]):[a-z]?(\d+)\./.exec(cid); return m ? m[1] + m[2] : 'x'; };
+    const emptyBox = () => ({ srs: {}, star: {}, day: {}, replace: false });
+    // local changes not yet handed to Firestore (kept in localStorage so nothing is lost while offline / before connecting)
+    let box = Object.assign(emptyBox(), LS.get('outbox', {}));
+    const saveBox = () => LS.set('outbox', box);
+    const boxEmpty = () => !Object.keys(box.srs).length && !Object.keys(box.star).length && !Object.keys(box.day).length;
+    let F = null, db = null, col = null, key = '', seed = null, ready = false, timer = 0, shards = new Set();
+    let state = 'off', detail = '';
+    const subs = new Set();
+    function setState(s, d = '') { if (s === state && d === detail) return; state = s; detail = d; subs.forEach((f) => f()); }
+
+    async function deriveKey(pw) {
+      const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveBits']);
+      const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: new TextEncoder().encode('ggn1-sync-v1'), iterations: ITER, hash: 'SHA-256' }, base, 256);
+      return Array.from(new Uint8Array(bits), (b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function start(pw, seedData) {
+      seed = seedData || null;
+      setState('connecting');
+      try {
+        key = await deriveKey(pw);
+        const [A, FS] = await Promise.all([import(SDK + 'firebase-app.js'), import(SDK + 'firebase-firestore.js')]);
+        F = FS;
+        const app = A.getApps().length ? A.getApp() : A.initializeApp(CONFIG);
+        try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }); }
+        catch { db = F.getFirestore(app); }
+        col = F.collection(db, 'sync', key, 'p');
+        F.onSnapshot(col, { includeMetadataChanges: true }, onSnap, (e) => setState('error', e && e.code === 'permission-denied'
+          ? 'Firestore từ chối truy cập (chưa cài Security Rules?)' : String((e && e.message) || e)));
+      } catch (e) { setState('error', 'không tải được Firebase: ' + ((e && e.message) || e)); }
+    }
+
+    function read(snap) {
+      const c = { srs: {}, star: new Set(), day: {}, meta: false, shards: new Set() };
+      snap.forEach((d) => {
+        const x = d.data();
+        if (d.id === 'meta') {
+          c.meta = true;
+          for (const [k, v] of Object.entries(x.star || {})) if (v) c.star.add(k);
+          for (const [k, v] of Object.entries(x.day || {})) c.day[k] = +v || 0;
+        } else {
+          c.shards.add(d.id);
+          for (const [k, v] of Object.entries(x.c || {})) c.srs[k] = dec(v);
+        }
+      });
+      return c;
+    }
+
+    // effective state = cloud + changes still waiting in the outbox
+    function apply(c) {
+      shards = c.shards;
+      const srs = Object.assign({}, c.srs, box.srs);
+      const star = new Set(c.star);
+      for (const [k, on] of Object.entries(box.star)) { if (on) star.add(k); else star.delete(k); }
+      const day = Object.assign({}, c.day);
+      for (const [d, n] of Object.entries(box.day)) day[d] = (day[d] || 0) + n;
+      SRS = srs; STAR = star; DAYLOG = day; cacheAll();
+    }
+
+    function onSnap(snap) {
+      const fromServer = !snap.metadata.fromCache;
+      if (!ready) { if (fromServer) reconcile(read(snap)); return; } // wait for the server's view before merging
+      const c = read(snap);
+      if (!c.meta) return; // transient empty view
+      apply(c);
+      setState(snap.metadata.hasPendingWrites || timer ? 'saving' : fromServer ? 'synced' : 'offline');
+      if (snap.docChanges().length && !snap.metadata.hasPendingWrites && onData) onData();
+    }
+
+    // first server snapshot of this session
+    function reconcile(c) {
+      ready = true;
+      shards = c.shards;
+      if (box.replace) { // import / reset made before we could connect: this device's state wins wholesale
+        box = emptyBox(); saveBox();
+        writeAll(); setState('saving');
+        return;
+      }
+      if (!c.meta) { // empty cloud: start from the snapshot bundled in data.bin (the latest exported progress)
+        const s = seed || {};
+        c = { srs: Object.assign({}, s.srs || {}), star: new Set(s.star || []), day: Object.assign({}, s.daylog || {}), meta: true, shards: c.shards };
+        writeAll(c);
+      }
+      if (LS.get('syncKey', '') !== key) {
+        // this device has never synced with this cloud: keep what it learned that the cloud doesn't have
+        let n = 0;
+        for (const [k, v] of Object.entries(SRS)) if (!(k in c.srs) && !(k in box.srs)) { box.srs[k] = v; n++; }
+        for (const k of STAR) if (!c.star.has(k) && !(k in box.star)) box.star[k] = true;
+        for (const [d, v] of Object.entries(DAYLOG)) if (!(d in c.day) && !(d in box.day)) box.day[d] = v;
+        saveBox();
+        LS.set('syncKey', key);
+        if (n) toast(`Đã gộp ${n} thẻ học trên máy này lên Firestore`);
+      }
+      apply(c);
+      flush();
+      setState(boxEmpty() ? 'synced' : 'saving');
+      if (onData) onData();
+    }
+
+    // replace the whole cloud copy (used for the first upload and for import/reset)
+    function writeAll(c = { srs: SRS, star: STAR, day: DAYLOG }) {
+      const per = {};
+      for (const [k, v] of Object.entries(c.srs)) (per[shardOf(k)] ||= {})[k] = enc(v);
+      const b = F.writeBatch(db);
+      for (const s of new Set([...shards, ...Object.keys(per)])) b.set(F.doc(col, s), { c: per[s] || {} });
+      b.set(F.doc(col, 'meta'), { star: Object.fromEntries([...c.star].map((k) => [k, true])), day: Object.assign({}, c.day) });
+      b.commit().catch((e) => setState('error', String((e && e.message) || e)));
+    }
+
+    function flush() {
+      clearTimeout(timer); timer = 0;
+      if (!ready || boxEmpty()) return;
+      const b = box;
+      box = emptyBox(); saveBox();
+      const per = {};
+      for (const [k, v] of Object.entries(b.srs)) (per[shardOf(k)] ||= {})[k] = enc(v);
+      const w = F.writeBatch(db);
+      for (const [s, m] of Object.entries(per)) w.set(F.doc(col, s), { c: m }, { merge: true });
+      const meta = {};
+      if (Object.keys(b.star).length) meta.star = Object.fromEntries(Object.entries(b.star).map(([k, on]) => [k, on ? true : F.deleteField()]));
+      if (Object.keys(b.day).length) meta.day = Object.fromEntries(Object.entries(b.day).map(([d, n]) => [d, F.increment(n)]));
+      if (Object.keys(meta).length) w.set(F.doc(col, 'meta'), meta, { merge: true });
+      // with the persistent cache, commit() resolves once the server has the write; offline writes wait in IndexedDB
+      w.commit().catch((e) => {
+        // put the changes back so they are retried next time
+        for (const [k, v] of Object.entries(b.srs)) if (!(k in box.srs)) box.srs[k] = v;
+        for (const [k, v] of Object.entries(b.star)) if (!(k in box.star)) box.star[k] = v;
+        for (const [d, n] of Object.entries(b.day)) box.day[d] = (box.day[d] || 0) + n;
+        saveBox();
+        setState('error', String((e && e.message) || e));
+      });
+    }
+
+    function queue(kind, k, v) {
+      if (kind === 'day') box.day[k] = (box.day[k] || 0) + v; else box[kind][k] = v;
+      saveBox();
+      if (ready && !timer) { timer = setTimeout(flush, 700); setState('saving'); }
+    }
+
+    function replace() {
+      clearTimeout(timer); timer = 0;
+      box = emptyBox();
+      if (ready) { writeAll(); setState('saving'); } else box.replace = true;
+      saveBox();
+    }
+
+    const flushNow = () => { if (timer) flush(); };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushNow(); });
+    window.addEventListener('pagehide', flushNow);
+
+    const TEXT = {
+      off: 'Chưa kết nối',
+      connecting: 'Đang kết nối Firestore… (thay đổi vẫn được giữ trên máy)',
+      synced: 'Đã đồng bộ realtime với Firestore',
+      saving: 'Đang lưu lên Firestore…',
+      offline: 'Mất mạng: thay đổi được giữ trên máy, có mạng sẽ tự đồng bộ',
+    };
+    return {
+      start, queue, replace,
+      get state() { return state; },
+      text: () => state === 'error' ? `Lỗi đồng bộ: ${detail}. Tiến độ vẫn được lưu trên máy này.` : TEXT[state],
+      onChange: (f) => { subs.add(f); return () => subs.delete(f); },
+    };
+  })();
+
   function schedule(st, q) {
     let [due, ivl, ease, reps, lapses] = st || [0, 0, 2.5, 0, 0];
     const t = today();
@@ -517,8 +704,7 @@ registerProcessor('ggn1-tap',T);`;
     else if (t.dataset.cluster) { closeDrawer(); location.hash = '#/map/grammar/' + D.clusters[+t.dataset.cluster].id; }
     else if (t.dataset.star) {
       const k = t.dataset.star;
-      if (STAR.has(k)) STAR.delete(k); else STAR.add(k);
-      saveStar();
+      toggleStar(k);
       if (t.classList.contains('star')) { t.classList.toggle('on', STAR.has(k)); t.textContent = STAR.has(k) ? '★' : '☆'; }
       else t.textContent = STAR.has(k) ? '★ Bỏ đánh dấu' : '☆ Đánh dấu để ôn riêng';
       toast(STAR.has(k) ? 'Đã đánh dấu' : 'Đã bỏ đánh dấu');
@@ -532,6 +718,7 @@ registerProcessor('ggn1-tap',T);`;
   function route() {
     if (!D) return;
     if (cleanup) { cleanup(); cleanup = null; }
+    onData = null;
     closeDrawer();
     const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
     const tab = parts[0] || 'home';
@@ -553,6 +740,7 @@ registerProcessor('ggn1-tap',T);`;
   }
 
   // ------------------------------------------------------------------ home
+  Sync.onChange(() => { const el = $('#sync-st'); if (el) { el.textContent = Sync.text(); el.dataset.state = Sync.state; } });
   function progressOf(cards) {
     WC = 'all';
     let known = 0, learn = 0;
@@ -576,7 +764,7 @@ registerProcessor('ggn1-tap',T);`;
       const p = progressOf(allCardsDefault((x) => x.c === c));
       return `<div class="chap-row"><b>Chương ${c}</b>${bar(p)}<span class="pct muted small">${p.known} thuộc · ${p.learn} đang học</span></div>`;
     }).join('');
-    const reviewedToday = LS.get('daylog', {})[t] || 0;
+    const reviewedToday = DAYLOG[t] || 0;
     view.innerHTML = `
       <div class="hero">
         <div class="card hero-main">
@@ -612,7 +800,8 @@ registerProcessor('ggn1-tap',T);`;
       </div>
       <div class="section-title">Tiến độ của bạn</div>
       <div class="card pad">
-        <p class="muted small" style="margin:0 0 10px">Tiến độ lưu trong trình duyệt này. Xuất ra file để chuyển sang thiết bị khác.</p>
+        <p class="sync-st" id="sync-st" data-state="${Sync.state}">${esc(Sync.text())}</p>
+        <p class="muted small" style="margin:0 0 10px">Tiến độ tự đồng bộ giữa các thiết bị mở bằng cùng mật khẩu: học trên máy này thì máy kia cập nhật ngay. Vẫn có thể xuất file để sao lưu.</p>
         <div class="chips">
           <button class="btn sm" id="exp">Xuất tiến độ</button>
           <label class="btn sm">Nhập tiến độ<input type="file" id="imp" accept="application/json" hidden></label>
@@ -621,8 +810,9 @@ registerProcessor('ggn1-tap',T);`;
         </div>
       </div>`;
     $('[data-quick]', view).addEventListener('click', () => LS.set('cardsQuick', 'due'));
+    onData = renderHome;
     $('#exp').onclick = () => {
-      const blob = new Blob([JSON.stringify({ srs: SRS, star: [...STAR], daylog: LS.get('daylog', {}) })], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ srs: SRS, star: [...STAR], daylog: DAYLOG })], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `gungun-n1-tien-do-${new Date().toISOString().slice(0, 10)}.json`; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     };
@@ -630,11 +820,12 @@ registerProcessor('ggn1-tap',T);`;
       try {
         const j = JSON.parse(await e.target.files[0].text());
         if (!j.srs) throw new Error();
-        SRS = j.srs; STAR = new Set(j.star || []); saveSRS(); saveStar(); if (j.daylog) LS.set('daylog', j.daylog);
+        if (!confirm('Thay toàn bộ tiến độ (cả trên Firestore) bằng nội dung file này?')) return;
+        replaceAll({ srs: j.srs, star: j.star || [], daylog: j.daylog || DAYLOG });
         toast('Đã nhập tiến độ'); renderHome();
       } catch { toast('File không hợp lệ'); }
     };
-    $('#reset').onclick = () => { if (confirm('Xoá toàn bộ tiến độ học trên trình duyệt này?')) { SRS = {}; saveSRS(); toast('Đã xoá'); renderHome(); } };
+    $('#reset').onclick = () => { if (confirm('Xoá toàn bộ tiến độ học (trên mọi thiết bị đang đồng bộ)?')) { replaceAll({ srs: {}, star: [...STAR], daylog: DAYLOG }); toast('Đã xoá'); renderHome(); } };
     $('#logout').onclick = () => { LS.del('pw'); toast('Lần sau sẽ hỏi lại mật khẩu'); };
   }
 
@@ -650,6 +841,7 @@ registerProcessor('ggn1-tap',T);`;
     const quick = LS.get('cardsQuick', null);
     LS.del('cardsQuick');
     const draw = () => {
+      onData = draw;
       const deck = DECKS.find((d) => d.id === st.deck);
       WC = st.deck === 'v' ? (st.wc || 'all') : 'all';
       if (!deck.dirs.find((d) => d[0] === st.dir)) st.dir = deck.dirs[0][0];
@@ -767,7 +959,6 @@ registerProcessor('ggn1-tap',T);`;
   function startSession(queue, onExit) {
     let done = 0, flipped = false, cur = null;
     const total0 = queue.length;
-    const log = LS.get('daylog', {});
     const stats = { 1: 0, 2: 0, 3: 0, 4: 0 };
     const onKey = (e) => {
       if (e.target.matches('textarea, input, select') || e.target.closest('#mic-panel')) return;
@@ -777,6 +968,7 @@ registerProcessor('ggn1-tap',T);`;
     };
     document.addEventListener('keydown', onKey);
     cleanup = () => document.removeEventListener('keydown', onKey);
+    onData = null; // don't redraw under an active session; ratings still merge with remote changes
     function counts() {
       let n = 0, l = 0, d = 0;
       for (const c of queue) { const s = SRS[c]; if (!s) n++; else if (s[3] === 0) l++; else d++; }
@@ -832,10 +1024,9 @@ registerProcessor('ggn1-tap',T);`;
     }
     function rate(q) {
       const cid = queue.shift();
-      SRS[cid] = schedule(SRS[cid], q);
-      saveSRS();
+      setCard(cid, schedule(SRS[cid], q));
       stats[q]++;
-      const t = today(); log[t] = (log[t] || 0) + 1; LS.set('daylog', log);
+      bumpDay();
       if (q === 1) queue.splice(Math.min(3, queue.length), 0, cid);
       else done++;
       show();

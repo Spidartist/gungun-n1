@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Study progress for docs/app.js. {key} is PBKDF2-SHA256(site password) in hex, so the documents can only
+    // be found by someone who knows the password. Nothing else in the database is readable or writable.
+    match /sync/{key}/p/{shard} {
+      allow read: if key.matches('[0-9a-f]{64}');
+      allow create, update: if key.matches('[0-9a-f]{64}')
+        && shard.matches('[a-z][a-z0-9]{0,7}')
+        && request.resource.data.keys().hasOnly(['c', 'star', 'day']);
+      allow delete: if false;
+    }
+  }
+}
